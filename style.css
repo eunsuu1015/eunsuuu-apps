@@ -207,3 +207,4 @@ footer{border-top:1px solid var(--line)}
 .step .one .phone{border-width:5px;border-radius:26px}.step .one .phone img{border-radius:21px}
 .step .pair{display:block}.step .pair .phone{width:100%;border-width:5px;border-radius:26px}.step .pair .phone+.phone{display:none}
 .shots{margin-top:12px}
+.cards-home .phone{background:#fff}

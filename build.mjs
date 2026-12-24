@@ -53,7 +53,7 @@ const main = apps[0]; // apps.json의 첫 번째 앱이 홈 맨 위와 공유 �
 // 홈
 const icon = a => `<img class="icon" src="${ver(`img/${a.id}-icon.png`)}" width="180" height="180" alt="">`;
 const soonTag = a => a.coming ? ' <em>출시 예정</em>' : '';
-const peek = (a, i = a.homeImage || a.heroImage) => screens(a, [[i.src, i.alt]], '');
+const peek = (a, i = a.homeImage || a.heroImage) => screens(a, [[i.src, i.alt]], '', false);
 const home = () => `<div class="head">${header('')}<div class="wrap"><h1>${esc(homeTitle)}</h1></div></div><div class="wrap cards-home">${apps.map(a => `<section class="card" ${vars(a)}><div>${icon(a)}<h2>${esc(a.name)}${soonTag(a)}</h2><p>${esc(a.sub)}</p><a class="go" href="${a.id}/" aria-label="${esc(a.name)} 자세히 보기">자세히 보기</a></div>${peek(a)}</section>`).join('')}</div>`;
 
 // 상세 아래쪽에서 옆으로 넘겨 보는 스크린샷
