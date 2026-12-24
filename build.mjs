@@ -34,14 +34,15 @@ ${body}
 `;
 const header = root => `<header class="wrap top"><a class="logo" href="${root || './'}">${esc(brand)}</a><nav aria-label="앱">${apps.map(a => `<a href="${root}${a.id}/">${esc(a.name)}</a>`).join('')}</nav></header>`;
 const footer = list => `<footer><div class="wrap"><b>문의하기</b>${list.filter(a => a.form).map(a => `<a href="${esc(a.form)}">${esc(a.name)} 의견 보내기</a>`).join('')}${contact ? `<a href="mailto:${esc(contact)}">${esc(contact)}</a>` : ''}<span>© ${esc(brand)}</span></div></footer>`;
-const stores = a => `<div class="stores"><a data-os="ios" href="${a.ios}">App Store</a><a data-os="android" href="${esc(a.android)}">Google Play</a></div>`;
+// coming이 있는 앱은 스토어 버튼 대신 그 문구가 나옵니다. 출시하면 coming을 지우고 ios, android 주소를 넣으세요.
+const stores = a => a.coming ? `<p class="coming">${esc(a.coming)}</p>` : `<div class="stores"><a data-os="ios" href="${a.ios}">App Store</a><a data-os="android" href="${esc(a.android)}">Google Play</a></div>`;
 
 const size = name => { // webp 가로세로 크기 읽기
   const b = readFileSync(`img/${name}.webp`);
   return `width="${b.readUInt16LE(26) & 0x3fff}" height="${b.readUInt16LE(28) & 0x3fff}"`;
 };
 const shot = (a, [src, alt], root, lazy = true) => `<img src="${root}img/${a.id}-${src}.webp" ${size(`${a.id}-${src}`)}${lazy ? ' loading="lazy"' : ''} alt="${esc(alt)}">`;
-const screens = (a, images, root, lazy) => `<div class="screens ${a.cards ? 'cards' : images.length > 1 ? 'pair' : 'one'}">${images.map(i => `<div class="phone">${shot(a, i, root, lazy)}</div>`).join('')}</div>`;
+const screens = (a, images, root, lazy, cards = a.cards) => `<div class="screens ${cards ? 'cards' : images.length > 1 ? 'pair' : 'one'}">${images.map(i => `<div class="phone">${shot(a, i, root, lazy)}</div>`).join('')}</div>`;
 const art = (a, root) => `<img class="char" src="${root}img/${a.id}-art.webp" width="800" height="800" alt="${esc(a.alt)}">`;
 const label = a => esc(a.name) + (a.label ? ` <span>${esc(a.label)}</span>` : '');
 const [main, ...rest] = apps; // apps.json의 첫 번째 앱이 메인에 크게 나옵니다.
@@ -60,7 +61,7 @@ ${art(main, '')}
 ${stores(main)}
 <a class="link" href="${main.id}/">${esc(main.name)} 자세히 보기</a>
 </div>${screens(main, [[main.heroImage.src, main.heroImage.alt]], '', false)}</div></section>
-${rest.map(a => `<a class="next" href="${a.id}/" ${vars(a)}><div class="wrap">${art(a, '')}<div><h2 class="t">${esc(a.name)}</h2><p>${esc(a.sub)}</p><span class="more">자세히 보기</span></div></div></a>`).join('\n')}
+${rest.map(a => `<a class="next" href="${a.id}/" ${vars(a)}><div class="wrap">${art(a, '')}<div><h2 class="t">${esc(a.name)}</h2>${a.coming ? '<b class="tag">출시 예정</b>' : ''}<p>${esc(a.sub)}</p><span class="more">자세히 보기</span></div></div></a>`).join('\n')}
 </main>
 ${footer(apps)}
 <script src="${ver('store.js')}"></script>
@@ -79,13 +80,13 @@ for (const a of apps) {
 <p class="intro">${esc(a.intro)}</p>
 ${stores(a)}
 </div>${a.heroImage ? screens(a, [[a.heroImage.src, a.heroImage.alt]], '../', false) : art(a, '../')}</div></section>
-${a.steps.map((s, i) => `<section class="step"><div class="wrap"><div class="say"><h2 class="t">${esc(s.title)}</h2><p>${esc(s.text)}</p></div>${screens(a, s.images, '../', i > 0)}</div></section>`).join('\n')}
+${a.steps.map((s, i) => `<section class="step"><div class="wrap"><div class="say"><h2 class="t">${esc(s.title)}</h2><p>${esc(s.text)}</p></div>${screens(a, s.images, '../', i > 0, a.cards || s.cards)}</div></section>`).join('\n')}
 ${a.soon ? `<section class="soon"><div class="wrap"><h2>이런 기능도 준비하고 있어요</h2>${a.soon.map(x => `<div class="card"><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join('')}</div></section>` : ''}
-<section class="end"><div class="wrap">${art(a, '../')}<h2 class="t">오늘부터 가볍게<br>시작해 보세요</h2><p>${esc(a.note)}</p>${stores(a)}</div></section>
+<section class="end"><div class="wrap">${art(a, '../')}<h2 class="t">${a.coming ? '곧 만나요' : '오늘부터 가볍게<br>시작해 보세요'}</h2><p>${esc(a.note)}</p>${stores(a)}</div></section>
 </main>
-${apps.filter(b => b !== a).map(b => `<a class="wrap other" href="../${b.id}/"><img src="../img/${b.id}-icon.png" width="180" height="180" alt=""><span><b>${esc(b.name)}</b>${esc(b.sub)}</span></a>`).join('')}
+${apps.filter(b => b !== a).map(b => `<a class="wrap other" href="../${b.id}/"><img src="../img/${b.id}-icon.png" width="180" height="180" alt=""><span><b>${esc(b.name)}${b.coming ? ' (출시 예정)' : ''}</b>${esc(b.sub)}</span></a>`).join('')}
 ${footer([a])}
-<div class="bar" hidden><img src="../img/${a.id}-icon.png" width="180" height="180" alt=""><b>${esc(a.name)}</b><a data-os="ios" href="${a.ios}">App Store</a><a data-os="android" href="${esc(a.android)}">Google Play</a></div>
+${a.coming ? '' : `<div class="bar" hidden><img src="../img/${a.id}-icon.png" width="180" height="180" alt=""><b>${esc(a.name)}</b><a data-os="ios" href="${a.ios}">App Store</a><a data-os="android" href="${esc(a.android)}">Google Play</a></div>`}
 <script src="../${ver('store.js')}"></script>
 </body>` }));
 }

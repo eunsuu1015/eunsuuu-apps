@@ -29,6 +29,9 @@ h2.t{font-size:clamp(29px,4vw,44px)}
 .stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px auto 0;max-width:420px}
 .stores a,.bar a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 12px;border-radius:16px;border:2px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
 .stores a.second{background:transparent;color:var(--accent)}
+.coming{display:table;margin:20px auto 0;padding:12px 24px;border-radius:16px;border:2px dashed var(--accent);color:var(--accent);font-weight:700}
+.end .coming{border-color:#fff;color:#fff}
+.tag{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:99px;background:#fff;color:var(--accent);font-size:14px}
 .link{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;font-weight:600;text-underline-offset:4px}
 
 /* 휴대폰 화면 */
@@ -94,7 +97,7 @@ footer{padding-block:20px 36px;font-size:15px;color:#5b5868}
  .in,.solo .in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px;text-align:left}
  .hero .say .char{width:150px;margin:0 0 4px -10px}
  .solo .in{padding-bottom:48px}.solo .char{order:0;width:min(100%,430px)}
- .intro{margin-inline:0}.hero .stores{margin-inline:0;max-width:360px}
+ .intro{margin-inline:0}.hero .stores{margin-inline:0;max-width:360px}.hero .coming{margin-inline:0}
  .hero .screens{margin-top:12px}
  .one{width:320px}.one .phone{aspect-ratio:320/500}
  .step .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px}
