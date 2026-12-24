@@ -6,7 +6,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit;-webkit-tap-highlight-color:transparent}
 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 h1,h2,p{margin:0}
-p,.other span,.theme span{text-wrap:balance}
+p,.other span{text-wrap:balance}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 h1,h2.t{white-space:pre-line;font-weight:800;line-height:1.22}
 h1{font-size:clamp(33px,5vw,54px)}
@@ -32,7 +32,6 @@ h2.t{font-size:clamp(29px,4vw,44px)}
 .stores a.second{background:transparent;color:var(--accent)}
 .coming{display:table;margin:20px auto 0;padding:12px 24px;border-radius:16px;border:2px dashed var(--accent);color:var(--accent);font-weight:700}
 .end .coming{border-color:#fff;color:#fff}
-.tag{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:99px;background:#fff;color:var(--accent);font-size:14px}
 .link{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;font-weight:600;text-underline-offset:4px}
 
 /* 휴대폰 화면 */
@@ -79,23 +78,29 @@ h2.t{font-size:clamp(29px,4vw,44px)}
 .other img{width:60px;border-radius:15px}
 .other b{display:block;font-size:18px}
 .other em{margin-left:4px;font-style:normal;font-size:14px;color:var(--accent)}
-.theme{background:#f5f4f7}
-.theme .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;text-decoration:none;line-height:1.45}
-.theme b{display:block;font-size:18px}
-.theme i{flex:none;font-style:normal;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.theme{background:#f5f4f7;text-align:center;padding-block:40px}
+.theme h2{font-size:22px;line-height:1.35}
+.theme p{margin-top:6px}
 footer{padding-block:20px 36px;font-size:15px;color:#5b5868}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}
 footer p{display:flex;align-items:center;gap:8px;min-height:44px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:759px){footer .wrap{flex-direction:column}}
+@media(max-width:759px){footer .wrap{flex-direction:column;align-items:center}}
 .has-bar footer{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 
-/* 메인의 두 번째 앱 */
-.next{display:block;background:var(--bg);color:var(--ink);text-decoration:none;padding-block:32px}
-.next .wrap{display:flex;align-items:center;gap:16px}
-.next .char{width:128px;margin:0;flex:none}
-.next h2.t{font-size:26px}
-.more{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:9px 16px;font-size:16px}
+/* 메인의 다른 앱들 */
+.next{background:var(--bg);color:var(--ink);text-align:center;padding-top:44px;overflow:hidden}
+.next .char{width:92px}
+.next h2.t{margin-top:10px;font-size:30px}
+.next p{margin-top:4px}
+.next .coming{margin-top:20px}
+.next .screens{margin-top:18px}
+.next .one .phone{aspect-ratio:300/360}
+.next .one,.next .cards{width:min(76vw,300px)}
+.next .cards .phone{aspect-ratio:300/360;border-radius:28px 28px 0 0}
+.next .wrap{display:flex;flex-direction:column;align-items:center;height:100%}
+.next .stores{width:100%}
+.peek{display:block;margin-top:auto}
 
 /* 휴대폰에서 따라오는 받기 버튼 */
 .bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgb(0 0 0/.12);transition:transform .25s,visibility .25s}
@@ -118,7 +123,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .step:nth-of-type(odd) .say{order:2}
  .step{padding-top:64px}.step:has(.pair),.step:has(.cards){padding-bottom:64px}
  .screens{margin-top:0}
- .next .wrap{justify-content:center;gap:40px}.next .char{width:240px}.next h2.t{font-size:40px}
+ .more-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
  .bar{display:none}.has-bar footer{padding-bottom:36px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
