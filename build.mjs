@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // 파일이 바뀌면 주소도 바뀌어 방문자에게 새 디자인이 바로 보입니다.
 const ver = f => `${f}?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8)}`;
-const { siteUrl, brand, homeTitle, contact, theme, apps } = JSON.parse(readFileSync('apps.json', 'utf8'));
+const { siteUrl, brand, homeTitle, homeText, contact, theme, apps } = JSON.parse(readFileSync('apps.json', 'utf8'));
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const vars = a => `style="--bg:${a.bg};--ink:${a.ink};--accent:${a.accent}"`;
 
@@ -54,11 +54,12 @@ const main = apps[0]; // apps.json의 첫 번째 앱이 홈 맨 위와 공유 �
 const icon = a => `<img class="icon" src="${ver(`img/${a.id}-icon.png`)}" width="180" height="180" alt="">`;
 const soonTag = a => a.coming ? ' <em>출시 예정</em>' : '';
 const peek = (a, i = a.homeImage || a.heroImage) => screens(a, [[i.src, i.alt]], '', false);
-const home = () => `<div class="head">${header('')}<div class="wrap"><h1>${esc(homeTitle)}</h1></div></div><div class="wrap cards-home">${apps.map(a => `<section class="card" ${vars(a)}><div>${icon(a)}<h2>${esc(a.name)}${soonTag(a)}</h2><p>${esc(a.sub)}</p><a class="go" href="${a.id}/" aria-label="${esc(a.name)} 자세히 보기">자세히 보기</a></div>${peek(a)}</section>`).join('')}</div>`;
+const home = () => `<div class="head">${header('')}<div class="wrap"><h1>${esc(homeTitle)}</h1><p>${esc(homeText)}</p></div></div><div class="wrap cards-home">${apps.map(a => `<section class="card" ${vars(a)}><div>${icon(a)}<h2>${esc(a.name)}${soonTag(a)}</h2><p class="q">${esc(a.question)}</p><p>${esc(a.sub)}</p><a class="go" href="${a.id}/" aria-label="${esc(a.name)} 자세히 보기">자세히 보기</a></div>${peek(a)}</section>`).join('')}</div>`;
 
 // 상세 아래쪽에서 옆으로 넘겨 보는 스크린샷
 const gallery = a => `<section class="shots"><div class="wrap"><h2>화면 미리보기</h2><div class="move"><button type="button" aria-label="이전 화면" onclick="this.closest('section').querySelector('.track').scrollBy({left:-460,behavior:'smooth'})"></button><button type="button" aria-label="다음 화면" onclick="this.closest('section').querySelector('.track').scrollBy({left:460,behavior:'smooth'})"></button></div></div><div class="track" tabindex="0" role="group" aria-label="${esc(a.name)} 화면 미리보기">${[...(a.heroImage ? [[a.heroImage.src, a.heroImage.alt]] : []), ...a.steps.flatMap(s => s.images)].map(i => shot(a, i, '../')).join('')}</div></section>`;
 // 상세에 글과 함께 소개할 화면은 apps.json의 picks로 고릅니다. 나머지는 화면 미리보기에만 나옵니다.
+const story = a => a.story ? `<section class="story"><div class="wrap"><h2>이런 적 있으세요?</h2><ul>${a.story.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul><p>${esc(a.story.answer)}</p></div></section>` : '';
 const stepsOf = a => a.picks ? a.steps.filter(s => a.picks.includes(s.images[0][0])) : a.steps;
 
 writeFileSync(`index.html`, page({
@@ -87,9 +88,10 @@ for (const a of apps) {
 <p class="intro">${esc(a.intro)}</p>
 ${stores(a)}
 </div>${a.heroImage ? screens(a, [[a.heroImage.src, a.heroImage.alt]], '../', false) : art(a, '../')}</div></section>
+${story(a)}
 <div class="steps">${stepsOf(a).map((s, i) => `<section class="step"><div class="wrap"><div class="say"><h2 class="t">${esc(s.title)}</h2><p>${esc(s.text)}</p></div>${screens(a, s.images, '../', i > 0, a.cards || s.cards)}</div></section>`).join('\n')}</div>${gallery(a)}
 ${a.soon ? `<section class="soon"><div class="wrap"><h2>이런 기능도 준비하고 있어요</h2>${a.soon.map(x => `<div class="card"><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join('')}</div></section>` : ''}
-<section class="end"><div class="wrap">${art(a, '../')}<h2 class="t">${a.coming ? '곧 만나요' : '오늘부터 가볍게<br>시작해 보세요'}</h2><p>${esc(a.note)}</p>${stores(a)}</div></section>
+<section class="end"><div class="wrap">${art(a, '../')}<h2 class="t">${a.coming ? '곧 만나요' : esc(a.endTitle || '오늘부터 가볍게\n시작해 보세요')}</h2><p>${esc(a.note)}</p>${stores(a)}</div></section>
 ${ask(a.form ? [a] : [])}
 <section class="others"><div class="wrap"><h2>${esc(brand)}의 다른 앱도 구경해 보세요</h2>${apps.filter(b => b !== a).map(b => `<a class="other" href="../${b.id}/"><img src="../img/${b.id}-icon.png" width="180" height="180" alt=""><span><b>${esc(b.name)}${b.coming ? ' <em>출시 예정</em>' : ''}</b>${esc(b.sub)}</span></a>`).join('')}</div></section>
 ${themeBox}

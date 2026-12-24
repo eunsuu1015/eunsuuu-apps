@@ -208,3 +208,14 @@ footer{border-top:1px solid var(--line)}
 .step .pair{display:block}.step .pair .phone{width:100%;border-width:5px;border-radius:26px}.step .pair .phone+.phone{display:none}
 .shots{margin-top:12px}
 .cards-home .phone{background:#fff}
+
+/* 홈 소개 문구, 카드의 질문, 상세의 공감 이야기 */
+.head h1{padding-bottom:0}.head .wrap p{margin:12px 0 30px;color:#5b5b66;white-space:pre-line}
+.cards-home .card .q{color:var(--text);font-weight:600}
+.end h2{white-space:pre-line}
+.hero{border-bottom:0}
+.story{background:var(--soft);padding-block:60px;text-align:center}
+.story h2{font-size:22px}
+.story ul{list-style:none;margin:22px auto 0;padding:0;width:min(100%,420px);display:grid;gap:10px}
+.story li{background:#fff;border-radius:16px;padding:15px 16px;color:#44444e;word-break:keep-all}
+.story p{margin:32px 0 0;font-size:clamp(25px,3.4vw,36px);line-height:1.35;font-weight:700;color:var(--accent);white-space:pre-line}
