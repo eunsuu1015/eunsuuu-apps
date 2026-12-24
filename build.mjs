@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // 파일이 바뀌면 주소도 바뀌어 방문자에게 새 디자인이 바로 보입니다.
 const ver = f => `${f}?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8)}`;
-const { siteUrl, brand, contact, theme, apps } = JSON.parse(readFileSync('apps.json', 'utf8'));
+const { siteUrl, brand, homeTitle, contact, theme, apps } = JSON.parse(readFileSync('apps.json', 'utf8'));
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const vars = a => `style="--bg:${a.bg};--ink:${a.ink};--accent:${a.accent}"`;
 
@@ -48,29 +48,25 @@ const shot = (a, [src, alt], root, lazy = true) => `<img src="${root}${ver(`img/
 const screens = (a, images, root, lazy, cards = a.cards) => `<div class="screens ${cards ? 'cards' : images.length > 1 ? 'pair' : 'one'}">${images.map(i => `<div class="phone">${shot(a, i, root, lazy)}</div>`).join('')}</div>`;
 const art = (a, root) => `<img class="char" src="${root}${ver(`img/${a.id}-art.webp`)}" width="800" height="800" alt="${esc(a.alt)}">`;
 const label = a => esc(a.name) + (a.label ? ` <span>${esc(a.label)}</span>` : '');
-const [main, ...rest] = apps; // apps.json의 첫 번째 앱이 메인에 크게 나옵니다.
+const main = apps[0]; // apps.json의 첫 번째 앱이 홈 맨 위와 공유 이미지에 나옵니다.
 
-writeFileSync('index.html', page({
+// 홈
+const icon = a => `<img class="icon" src="${ver(`img/${a.id}-icon.png`)}" width="180" height="180" alt="">`;
+const soonTag = a => a.coming ? ' <em>출시 예정</em>' : '';
+const peek = (a, i = a.homeImage || a.heroImage) => screens(a, [[i.src, i.alt]], '');
+const home = () => `<div class="head">${header('')}<div class="wrap"><h1>${esc(homeTitle)}</h1></div></div><div class="wrap cards-home">${apps.map(a => `<section class="card" ${vars(a)}><div>${icon(a)}<h2>${esc(a.name)}${soonTag(a)}</h2><p>${esc(a.sub)}</p><a class="go" href="${a.id}/" aria-label="${esc(a.name)} 자세히 보기">자세히 보기</a></div>${peek(a)}</section>`).join('')}</div>`;
+
+// 상세 아래쪽에서 옆으로 넘겨 보는 스크린샷
+const gallery = a => `<section class="shots"><div class="wrap"><h2>화면 미리보기</h2><div class="move"><button type="button" aria-label="이전 화면" onclick="this.closest('section').querySelector('.track').scrollBy({left:-460,behavior:'smooth'})"></button><button type="button" aria-label="다음 화면" onclick="this.closest('section').querySelector('.track').scrollBy({left:460,behavior:'smooth'})"></button></div></div><div class="track" tabindex="0" role="group" aria-label="${esc(a.name)} 화면 미리보기">${[...(a.heroImage ? [[a.heroImage.src, a.heroImage.alt]] : []), ...a.steps.flatMap(s => s.images)].map(i => shot(a, i, '../')).join('')}</div></section>`;
+// 상세에 글과 함께 소개할 화면은 apps.json의 picks로 고릅니다. 나머지는 화면 미리보기에만 나옵니다.
+const stepsOf = a => a.picks ? a.steps.filter(s => a.picks.includes(s.images[0][0])) : a.steps;
+
+writeFileSync(`index.html`, page({
   title: `${main.name} - ${main.sub}`, desc: main.intro,
-  path: '', image: `og-${main.id}.png`, root: '', theme: main.bg,
+  path: '', image: `og-${main.id}.png`, root: '', theme: '#f6f6f8',
   body: `<body class="home" ${vars(main)}>
 <main>
-<section class="hero">${header('')}
-<div class="wrap in"><div class="say">
-${art(main, '')}
-<p class="name">${label(main)}</p>
-<h1>${esc(main.headline)}</h1>
-<p class="intro">${esc(main.intro)}</p>
-${stores(main)}
-<a class="link" href="${main.id}/">${esc(main.name)} 자세히 보기</a>
-</div>${screens(main, [[main.heroImage.src, main.heroImage.alt]], '', false)}</div></section>
-<div class="more-apps">
-${rest.map(a => `<section class="next" ${vars(a)}><div class="wrap">${art(a, '')}
-<h2 class="t">${esc(a.name)}</h2><p>${esc(a.sub)}</p>
-${stores(a)}
-<a class="link" href="${a.id}/">${esc(a.name)} 자세히 보기</a>
-<div class="peek">${screens(a, [[(a.homeImage || a.heroImage).src, (a.homeImage || a.heroImage).alt]], '')}</div></div></section>`).join('\n')}
-</div>
+${home()}
 ${ask(apps.filter(a => a.form))}
 ${themeBox}
 </main>
@@ -79,9 +75,9 @@ ${footer}
 </body>` }));
 
 for (const a of apps) {
-  mkdirSync(a.id, { recursive: true });
+  mkdirSync(`${a.id}`, { recursive: true });
   writeFileSync(`${a.id}/index.html`, page({
-    title: `${a.name} - ${a.sub}`, desc: a.intro, path: `${a.id}/`, image: `og-${a.id}.png`, root: '../', theme: a.bg,
+    title: `${a.name} - ${a.sub}`, desc: a.intro, path: `${a.id}/`, image: `og-${a.id}.png`, root: '../', theme: '#ffffff',
     body: `<body ${vars(a)}>
 <main>
 <section class="hero${a.heroImage ? '' : ' solo'}">${header('../')}
@@ -91,7 +87,7 @@ for (const a of apps) {
 <p class="intro">${esc(a.intro)}</p>
 ${stores(a)}
 </div>${a.heroImage ? screens(a, [[a.heroImage.src, a.heroImage.alt]], '../', false) : art(a, '../')}</div></section>
-${a.steps.map((s, i) => `<section class="step"><div class="wrap"><div class="say"><h2 class="t">${esc(s.title)}</h2><p>${esc(s.text)}</p></div>${screens(a, s.images, '../', i > 0, a.cards || s.cards)}</div></section>`).join('\n')}
+<div class="steps">${stepsOf(a).map((s, i) => `<section class="step"><div class="wrap"><div class="say"><h2 class="t">${esc(s.title)}</h2><p>${esc(s.text)}</p></div>${screens(a, s.images, '../', i > 0, a.cards || s.cards)}</div></section>`).join('\n')}</div>${gallery(a)}
 ${a.soon ? `<section class="soon"><div class="wrap"><h2>이런 기능도 준비하고 있어요</h2>${a.soon.map(x => `<div class="card"><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join('')}</div></section>` : ''}
 <section class="end"><div class="wrap">${art(a, '../')}<h2 class="t">${a.coming ? '곧 만나요' : '오늘부터 가볍게<br>시작해 보세요'}</h2><p>${esc(a.note)}</p>${stores(a)}</div></section>
 ${ask(a.form ? [a] : [])}

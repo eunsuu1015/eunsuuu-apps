@@ -139,3 +139,71 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .bar{display:none}.has-bar footer{padding-bottom:36px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 시안 공통: 앱별 배경색을 없애고 가운데로 정렬 */
+body{--line:#ececf0;--soft:#f6f6f8;--text:#1d1d22;color:var(--text)}
+h1,h2,b{color:var(--text)}
+.hero,.step:nth-of-type(n),.others,.theme,.end{background:#fff}
+.name span{background:var(--soft);color:#55555f}
+.phone{border-color:#1d1d22;background:#1d1d22}
+.head{text-align:center}
+.head h1{font-size:clamp(28px,4vw,42px);padding-block:26px 30px}
+.icon{width:64px;border-radius:15px;box-shadow:0 0 0 1px rgb(0 0 0/.05)}
+em{font-style:normal;font-size:13px;font-weight:600;color:#6b6b75;background:var(--soft);border-radius:99px;padding:2px 9px;margin-left:4px;vertical-align:2px;white-space:nowrap}
+.end{color:var(--text);padding-block:64px 56px}
+.end .stores a{background:var(--accent);border-color:var(--accent);color:#fff}
+.end .stores a.second{background:transparent;color:var(--accent)}
+.end .coming{border-color:var(--accent);color:var(--accent)}
+.other{background:var(--soft)}
+.ask,.others,.theme{border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
+.soon .card{background:var(--soft)}
+@media(min-width:760px){
+ .in{display:block;text-align:center}.hero .say .char{margin:0 auto}.intro,.hero .stores,.hero .coming{margin-inline:auto}
+ .hero .screens{margin:32px auto 0}
+ .step .wrap{display:block}.step .say{text-align:center}.step p{margin-inline:auto}.screens{margin:32px auto 0}
+}
+.step:nth-of-type(n) .say{order:0}
+
+/* D. B안을 고친 홈 + 카드 없는 상세 */
+.home{background:var(--soft)}
+.home .ask,.home .theme{background:none;border:0}.home .theme{padding-top:8px}.home footer{border:0}
+.head h1{padding-block:30px 32px}
+.cards-home{max-width:680px;display:grid;gap:14px;padding-bottom:20px}
+.cards-home .card{position:relative;background:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:end;padding-left:24px;min-height:236px}
+.cards-home .card>div:first-child{align-self:center;padding-block:24px}
+.card h2{font-size:23px;line-height:1.3;margin-top:12px}.card p{color:#5b5b66;margin-top:4px}.card em{display:inline-block;margin:0}
+.card .screens{width:100%;max-width:220px;margin:28px 0 0 auto;padding-right:20px}
+.card .one .phone{border-width:5px 5px 0;border-radius:26px 26px 0 0;aspect-ratio:200/230}.card .one .phone img{border-radius:21px 21px 0 0}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--accent);text-decoration:none}
+.go::before{content:"";position:absolute;inset:0;z-index:1}
+.go:focus-visible::before{outline:3px solid var(--text);outline-offset:-5px;border-radius:28px}
+/* 문의, 테마 버튼은 어느 앱에도 치우치지 않는 진회색 */
+.btns a{border:1px solid #d9d9e0;background:#fff;color:var(--text)}
+@media(hover:hover){.btns a:hover{background:var(--text);color:#fff}}
+/* 상세 */
+.hero{border-bottom:1px solid var(--line)}
+.step{padding-top:76px}
+.one .phone{border-bottom:7px solid #1d1d22;border-radius:38px;aspect-ratio:auto}.one .phone img{border-radius:30px}
+.hero .one .phone{border-bottom:0;border-radius:38px 38px 0 0;aspect-ratio:300/440}
+.step .one{width:min(64vw,250px)}
+.step:has(.pair),.step:has(.cards){padding-bottom:0}
+.shots{margin-top:84px;padding-block:40px;background:var(--soft)}
+.shots .wrap{display:flex;align-items:center;justify-content:center;position:relative}
+.shots h2{font-size:22px}
+.track{--side:max(20px,(100vw - 1080px)/2);display:flex;gap:12px;margin-top:20px;padding-inline:var(--side);scroll-padding-left:var(--side);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+.track img{flex:none;height:420px;width:auto;max-width:none;border-radius:22px;border:1px solid #dcdce2;scroll-snap-align:start}
+.move{display:none}
+@media(hover:hover) and (min-width:760px){.move{display:flex;gap:8px;position:absolute;right:0}.move button{width:44px;height:44px;border:1px solid #d9d9e0;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center}
+.move button::before{content:"";width:9px;height:9px;border:solid var(--text);border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}.move button:first-child::before{transform:translateX(2px) rotate(-135deg)}.move button:focus-visible{outline:3px solid var(--text);outline-offset:2px}}
+.soon{padding-top:64px;padding-bottom:0}
+
+/* E. 상세: 핵심 세 가지를 글과 화면이 나란한 한 줄로 */
+.steps{width:min(900px,100% - 40px);margin-inline:auto}
+.step{padding-top:0!important}.step+.step{border-top:1px solid var(--line)}
+.step .wrap{width:100%;display:grid;grid-template-columns:1fr 44%;gap:20px;align-items:center;padding-block:44px}
+.step .say{text-align:left}.step h2.t{font-size:clamp(22px,3.4vw,36px);line-height:1.32}.step p{margin:10px 0 0;font-size:clamp(16px,1.7vw,19px);color:#5b5b66;text-wrap:wrap}
+.step .screens{width:100%;max-width:240px;margin:0 0 0 auto;padding:0}
+.step .one .phone{border-width:5px;border-radius:26px}.step .one .phone img{border-radius:21px}
+.step .pair{display:block}.step .pair .phone{width:100%;border-width:5px;border-radius:26px}.step .pair .phone+.phone{display:none}
+.shots{margin-top:12px}

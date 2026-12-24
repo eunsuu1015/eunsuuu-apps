@@ -1,6 +1,7 @@
 {
   "siteUrl": "https://app.eunsuuu.com",
   "brand": "은수우우",
+  "homeTitle": "오늘 하루,\n가볍게 기록해요",
   "contact": "0062dmstn@naver.com",
   "theme": {
     "title": "폰 꾸미기 좋아하세요?",
@@ -104,7 +105,12 @@
         }
       ],
       "form": "https://forms.gle/BRxyem6NYUtto7SJA",
-      "privacy": "https://nostalgic-newt-a7e.notion.site/422bfa1e6477802cad55c3d2aca43546"
+      "privacy": "https://nostalgic-newt-a7e.notion.site/422bfa1e6477802cad55c3d2aca43546",
+      "picks": [
+        "todo",
+        "clear",
+        "widget-light"
+      ]
     },
     {
       "id": "poopoolog",
@@ -190,7 +196,12 @@
       "homeImage": {
         "src": "calendar",
         "alt": "색깔 점으로 표시된 캘린더 화면"
-      }
+      },
+      "picks": [
+        "calendar",
+        "timeline",
+        "stats"
+      ]
     },
     {
       "id": "timestack",
@@ -262,7 +273,12 @@
         }
       ],
       "note": "출시되면 이 페이지에서 바로 받을 수 있어요.",
-      "form": "https://forms.gle/NBBoaRcVEPZonsZP9"
+      "form": "https://forms.gle/NBBoaRcVEPZonsZP9",
+      "picks": [
+        "timer",
+        "week",
+        "month"
+      ]
     }
   ]
 }
