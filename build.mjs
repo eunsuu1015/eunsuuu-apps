@@ -44,9 +44,9 @@ const size = name => { // webp 가로세로 크기 읽기
   const b = readFileSync(`img/${name}.webp`);
   return `width="${b.readUInt16LE(26) & 0x3fff}" height="${b.readUInt16LE(28) & 0x3fff}"`;
 };
-const shot = (a, [src, alt], root, lazy = true) => `<img src="${root}img/${a.id}-${src}.webp" ${size(`${a.id}-${src}`)}${lazy ? ' loading="lazy"' : ''} alt="${esc(alt)}">`;
+const shot = (a, [src, alt], root, lazy = true) => `<img src="${root}${ver(`img/${a.id}-${src}.webp`)}" ${size(`${a.id}-${src}`)}${lazy ? ' loading="lazy"' : ''} alt="${esc(alt)}">`;
 const screens = (a, images, root, lazy, cards = a.cards) => `<div class="screens ${cards ? 'cards' : images.length > 1 ? 'pair' : 'one'}">${images.map(i => `<div class="phone">${shot(a, i, root, lazy)}</div>`).join('')}</div>`;
-const art = (a, root) => `<img class="char" src="${root}img/${a.id}-art.webp" width="800" height="800" alt="${esc(a.alt)}">`;
+const art = (a, root) => `<img class="char" src="${root}${ver(`img/${a.id}-art.webp`)}" width="800" height="800" alt="${esc(a.alt)}">`;
 const label = a => esc(a.name) + (a.label ? ` <span>${esc(a.label)}</span>` : '');
 const [main, ...rest] = apps; // apps.json의 첫 번째 앱이 메인에 크게 나옵니다.
 
@@ -69,7 +69,7 @@ ${rest.map(a => `<section class="next" ${vars(a)}><div class="wrap">${art(a, '')
 <h2 class="t">${esc(a.name)}</h2><p>${esc(a.sub)}</p>
 ${stores(a)}
 <a class="link" href="${a.id}/">${esc(a.name)} 자세히 보기</a>
-<a class="peek" href="${a.id}/" tabindex="-1" aria-hidden="true">${screens(a, [a.heroImage ? [a.heroImage.src, a.heroImage.alt] : a.steps[0].images[0]], '')}</a></div></section>`).join('\n')}
+<a class="peek" href="${a.id}/" tabindex="-1" aria-hidden="true">${screens(a, [[(a.homeImage || a.heroImage).src, (a.homeImage || a.heroImage).alt]], '')}</a></div></section>`).join('\n')}
 </div>
 ${ask(apps.filter(a => a.form))}
 ${themeBox}

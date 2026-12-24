@@ -120,8 +120,8 @@
       "android": "https://play.google.com/store/apps/details?id=com.tistory.es1015.poopoolog",
       "steps": [
         {
-          "title": "오늘 컨디션을\n색으로 콕",
-          "text": "날짜마다 색깔 점으로 표시돼 한 달이 한눈에 보여요.",
+          "title": "오늘 컨디션,\n색으로 콕",
+          "text": "좋음, 보통, 나쁨이 색깔 점으로 표시돼 한 달이 한눈에 보여요.",
           "images": [
             [
               "calendar",
@@ -130,18 +130,18 @@
           ]
         },
         {
-          "title": "3초 만에\n기록 끝",
-          "text": "‘지금’ 버튼을 누르고 기분과 태그를 고르면 돼요.",
+          "title": "시간까지\n한눈에",
+          "text": "캘린더를 펼치면 다녀온 시간까지 날짜마다 보여요.",
           "images": [
             [
-              "input",
-              "기분과 태그를 고르는 기록 입력 화면"
+              "times",
+              "날짜마다 시간이 표시된 펼친 캘린더 화면"
             ]
           ]
         },
         {
-          "title": "시간순으로\n한 줄씩 쭉",
-          "text": "좋음, 보통, 나쁨처럼 보고 싶은 기록만 골라 봐요.",
+          "title": "내 배변 일기,\n한 줄씩 쭉",
+          "text": "시간순으로 이어 보고, 보고 싶은 기록만 골라 봐요.",
           "images": [
             [
               "timeline",
@@ -150,8 +150,8 @@
           ]
         },
         {
-          "title": "내 황금 시간대\n발견",
-          "text": "방문 횟수와 자주 가는 시간대를 그래프로 보여줘요.",
+          "title": "내 황금 시간대,\n발견",
+          "text": "방문 횟수와 기분 분포, 자주 가는 시간을 알려줘요.",
           "images": [
             [
               "stats",
@@ -160,7 +160,17 @@
           ]
         },
         {
-          "title": "밤에도 편안한\n다크 모드",
+          "title": "시간대별로\n자세하게",
+          "text": "새벽부터 저녁까지 언제 많이 갔는지 비교해요.",
+          "images": [
+            [
+              "hours",
+              "시간대별 방문 횟수를 막대로 비교한 화면"
+            ]
+          ]
+        },
+        {
+          "title": "다크 모드도\n완벽하게",
           "text": "어두운 곳에서도 눈부심 없이 기록해요.",
           "images": [
             [
@@ -170,10 +180,17 @@
           ]
         }
       ],
-      "cards": true,
       "note": "기록은 내 기기에만 저장돼요.",
       "form": "https://forms.gle/gnwig1cxcVw69Jxu6",
-      "privacy": "https://www.notion.so/366bfa1e647780e0a967f2409129fdf9"
+      "privacy": "https://www.notion.so/366bfa1e647780e0a967f2409129fdf9",
+      "heroImage": {
+        "src": "input",
+        "alt": "시간과 기분, 메모를 고르는 기록 입력 화면"
+      },
+      "homeImage": {
+        "src": "calendar",
+        "alt": "색깔 점으로 표시된 캘린더 화면"
+      }
     },
     {
       "id": "timestack",
