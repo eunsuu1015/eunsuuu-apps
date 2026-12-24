@@ -2,6 +2,12 @@
   "siteUrl": "https://app.eunsuuu.com",
   "brand": "은수우우",
   "contact": "0062dmstn@naver.com",
+  "theme": {
+    "title": "카카오톡 테마도 만들어요",
+    "text": "폰 꾸미기를 좋아한다면 구경 오세요.",
+    "link": "https://www.instagram.com/eunsuuu.theme/",
+    "label": "@eunsuuu.theme"
+  },
   "apps": [
     {
       "id": "todondone",
@@ -97,7 +103,8 @@
           "text": "로그인하면 웹페이지에서도 쓸 수 있게 만들 계획이에요. 일정은 아직 정해지지 않았어요."
         }
       ],
-      "form": "https://forms.gle/BRxyem6NYUtto7SJA"
+      "form": "https://forms.gle/BRxyem6NYUtto7SJA",
+      "privacy": "https://nostalgic-newt-a7e.notion.site/422bfa1e6477802cad55c3d2aca43546"
     },
     {
       "id": "poopoolog",
@@ -165,7 +172,8 @@
       ],
       "cards": true,
       "note": "기록은 내 기기에만 저장돼요.",
-      "form": "https://forms.gle/gnwig1cxcVw69Jxu6"
+      "form": "https://forms.gle/gnwig1cxcVw69Jxu6",
+      "privacy": "https://www.notion.so/366bfa1e647780e0a967f2409129fdf9"
     },
     {
       "id": "timestack",
