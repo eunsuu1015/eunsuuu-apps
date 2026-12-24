@@ -100,7 +100,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .next .cards .phone{aspect-ratio:300/360;border-radius:28px 28px 0 0}
 .next .wrap{display:flex;flex-direction:column;align-items:center;height:100%}
 .next .stores{width:100%}
-.peek{display:block;margin-top:auto}
+.peek{margin-top:auto}
+
+/* 메인: 자세히 보기 버튼과, 앱 영역 전체를 눌러도 상세로 이동 */
+.home .hero,.next{position:relative}
+.home .link{margin-top:14px;min-height:52px;padding:8px 26px;border-radius:16px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+.home .link::before{content:"";position:absolute;inset:0;z-index:1}
+.home .top,.home .stores{position:relative;z-index:2}
+.home .link:focus-visible::before{outline:3px solid var(--ink);outline-offset:-6px}
+@media(hover:hover){.home .hero:hover .link,.next:hover .link{background:var(--ink);color:#fff}}
 
 /* 휴대폰에서 따라오는 받기 버튼 */
 .bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgb(0 0 0/.12);transition:transform .25s,visibility .25s}
@@ -123,7 +131,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .step:nth-of-type(odd) .say{order:2}
  .step{padding-top:64px}.step:has(.pair),.step:has(.cards){padding-bottom:64px}
  .screens{margin-top:0}
- .more-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+ .home .in{display:block;text-align:center}
+ .home .hero .say .char{margin:0 auto}.home .next .char{width:130px}.home .next h2.t{font-size:40px}
+ .home .intro,.home .hero .stores{margin-inline:auto}
+ .home .hero .screens{margin:32px auto 0}.home .next{padding-top:64px}.home .next .screens{margin-top:28px}
+ .home .next .screens{width:320px}
  .bar{display:none}.has-bar footer{padding-bottom:36px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

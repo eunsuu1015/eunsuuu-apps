@@ -53,7 +53,7 @@ const [main, ...rest] = apps; // apps.json의 첫 번째 앱이 메인에 크게
 writeFileSync('index.html', page({
   title: `${main.name} - ${main.sub}`, desc: main.intro,
   path: '', image: `og-${main.id}.png`, root: '', theme: main.bg,
-  body: `<body ${vars(main)}>
+  body: `<body class="home" ${vars(main)}>
 <main>
 <section class="hero">${header('')}
 <div class="wrap in"><div class="say">
@@ -69,7 +69,7 @@ ${rest.map(a => `<section class="next" ${vars(a)}><div class="wrap">${art(a, '')
 <h2 class="t">${esc(a.name)}</h2><p>${esc(a.sub)}</p>
 ${stores(a)}
 <a class="link" href="${a.id}/">${esc(a.name)} 자세히 보기</a>
-<a class="peek" href="${a.id}/" tabindex="-1" aria-hidden="true">${screens(a, [[(a.homeImage || a.heroImage).src, (a.homeImage || a.heroImage).alt]], '')}</a></div></section>`).join('\n')}
+<div class="peek">${screens(a, [[(a.homeImage || a.heroImage).src, (a.homeImage || a.heroImage).alt]], '')}</div></div></section>`).join('\n')}
 </div>
 ${ask(apps.filter(a => a.form))}
 ${themeBox}
