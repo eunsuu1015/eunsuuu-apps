@@ -22,6 +22,13 @@
       "alt": "체크 표시를 안고 웃는 보라색 투두앤던 캐릭터",
       "ios": "https://apps.apple.com/kr/app/id6840853851",
       "android": "https://play.google.com/store/apps/details?id=com.tistory.es1015.todondone",
+      "shotOrder": [
+        "record",
+        "todo",
+        "clear",
+        "stats",
+        "light"
+      ],
       "heroImage": {
         "src": "record",
         "alt": "오늘 해낸 일 7개가 기록된 투두앤던 화면"
