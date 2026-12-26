@@ -222,3 +222,13 @@ footer{border-top:1px solid var(--line)}
 
 /* 홈 맨 아래 앱별 개인정보처리방침 */
 .policy a{margin-left:4px}
+
+/* 개인정보처리방침 페이지 */
+.doc{width:min(720px,100% - 40px);margin-inline:auto;padding:28px 0 56px;font-size:16px;line-height:1.75;color:#3c3c46;word-break:keep-all;overflow-wrap:anywhere}
+.doc h1{font-size:clamp(25px,4vw,34px);line-height:1.35;margin:0 0 22px}
+.doc h2{font-size:19px;line-height:1.45;margin:38px 0 10px}
+.doc p{margin:0 0 12px}.doc ul{margin:0 0 14px;padding-left:20px;list-style:disc}.doc li{margin-bottom:6px}
+.doc a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.doc .scroll{overflow-x:auto;margin:4px 0 16px}.doc table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+.doc th,.doc td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.doc th{background:var(--soft);color:var(--text)}
+.doc>.small{display:inline-block;margin-top:28px;padding:8px 0}

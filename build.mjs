@@ -1,5 +1,5 @@
 // apps.json을 고친 뒤 `node build.mjs`를 실행하면 모든 페이지가 다시 만들어집니다.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // 파일이 바뀌면 주소도 바뀌어 방문자에게 새 디자인이 바로 보입니다.
 const ver = f => `${f}?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8)}`;
@@ -33,10 +33,25 @@ ${body}
 </html>
 `;
 const header = root => `<header class="wrap top"><a class="logo" href="${root || './'}">${esc(brand)}</a><nav aria-label="앱">${apps.map(a => `<a href="${root}${a.id}/">${esc(a.name)}</a>`).join('')}</nav></header>`;
-const footer = home => `<footer><div class="wrap">${contact ? `<p>전체 문의 <a href="mailto:${esc(contact)}">${esc(contact)}</a></p>` : ''}${home ? `<p class="policy">개인정보처리방침 ${apps.filter(a => a.privacy).map(a => `<a href="${esc(a.privacy)}" ${out}>${esc(a.name)}</a>`).join('')}</p>` : ''}<p>© ${esc(brand)}</p></div></footer>`;
+// 개인정보처리방침: privacy/<앱>.md의 내용이 <앱>/privacy/ 페이지가 됩니다.
+const policy = a => existsSync(`privacy/${a.id}.md`) && readFileSync(`privacy/${a.id}.md`, 'utf8').trim().split(/\r?\n/);
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:|mailto:)([^)]+)\)/g, (_, t, p, u) => `<a href="${p}${u}"${p === 'mailto:' ? '' : ` ${out}`}>${t}</a>`);
+const policyHtml = lines => {
+  const kind = l => l[0] === '|' ? 'table' : l.startsWith('- ') ? 'ul' : '';
+  let html = '', open = '';
+  for (const l of lines) {
+    const k = kind(l), first = k !== open;
+    if (first) { html += open === 'table' ? '</table></div>' : open ? '</ul>' : ''; html += k === 'table' ? '<div class="scroll" tabindex="0"><table>' : k ? '<ul>' : ''; open = k; }
+    const cell = first ? 'th' : 'td';
+    html += k === 'table' ? `<tr>${l.slice(2, -2).split(' | ').map(c => `<${cell}>${inline(c)}</${cell}>`).join('')}</tr>`
+      : k ? `<li>${inline(l.slice(2))}</li>` : l.startsWith('## ') ? `<h2>${inline(l.slice(3))}</h2>` : l.startsWith('# ') ? '' : `<p>${inline(l)}</p>`;
+  }
+  return html + (open === 'table' ? '</table></div>' : open ? '</ul>' : '');
+};
+const footer = home => `<footer><div class="wrap">${contact ? `<p>전체 문의 <a href="mailto:${esc(contact)}">${esc(contact)}</a></p>` : ''}${home ? `<p class="policy">개인정보처리방침 ${apps.filter(policy).map(a => `<a href="${a.id}/privacy/">${esc(a.name)}</a>`).join('')}</p>` : ''}<p>© ${esc(brand)}</p></div></footer>`;
 const out = 'target="_blank" rel="noopener"'; // 다른 사이트는 새 탭에서 엽니다.
 const themeBox = theme ? `<section class="theme"><div class="wrap"><h2>${esc(theme.title)}</h2><p>${esc(theme.text)}</p><div class="btns"><a href="${esc(theme.link)}" ${out}>${esc(theme.label)}</a></div></div></section>` : '';
-const ask = list => list.length ? `<section class="ask"><div class="wrap"><h2>${list.length > 1 ? '앱 문의하기' : `${esc(list[0].name)} 문의하기`}</h2><p>불편한 점이나 바라는 기능을 알려주세요.</p><div class="btns">${list.map(a => `<a href="${esc(a.form)}" ${out}>${list.length > 1 ? esc(a.name) : '의견 보내기'}</a>`).join('')}</div>${list.length === 1 && list[0].privacy ? `<a class="small" href="${esc(list[0].privacy)}" ${out}>개인정보처리방침</a>` : ''}</div></section>` : '';
+const ask = list => list.length ? `<section class="ask"><div class="wrap"><h2>${list.length > 1 ? '앱 문의하기' : `${esc(list[0].name)} 문의하기`}</h2><p>불편한 점이나 바라는 기능을 알려주세요.</p><div class="btns">${list.map(a => `<a href="${esc(a.form)}" ${out}>${list.length > 1 ? esc(a.name) : '의견 보내기'}</a>`).join('')}</div>${list.length === 1 && policy(list[0]) ? `<a class="small" href="privacy/">개인정보처리방침</a>` : ''}</div></section>` : '';
 // coming이 있는 앱은 스토어 버튼 대신 그 문구가 나옵니다. 출시하면 coming을 지우고 ios, android 주소를 넣으세요.
 const stores = a => a.coming ? `<p class="coming">${esc(a.coming)}</p>` : `<div class="stores"><a data-os="ios" href="${a.ios}">App Store</a><a data-os="android" href="${esc(a.android)}">Google Play</a></div>`;
 
@@ -100,5 +115,19 @@ ${footer(false)}
 ${a.coming ? '' : `<div class="bar" hidden><img src="../img/${a.id}-icon.png" width="180" height="180" alt=""><b>${esc(a.name)}</b><a data-os="ios" href="${a.ios}">App Store</a><a data-os="android" href="${esc(a.android)}">Google Play</a></div>`}
 <script src="../${ver('store.js')}"></script>
 </body>` }));
+  if (policy(a)) {
+    mkdirSync(`${a.id}/privacy`, { recursive: true });
+    writeFileSync(`${a.id}/privacy/index.html`, page({
+      title: `${a.name} 개인정보처리방침`, desc: `${a.name} 앱의 개인정보처리방침이에요.`, path: `${a.id}/privacy/`, image: `og-${a.id}.png`, root: '../../', theme: '#ffffff',
+      body: `<body ${vars(a)}>
+${header('../../')}
+<main class="doc">
+<h1>${esc(a.name)} 개인정보처리방침</h1>
+${policyHtml(policy(a))}
+<a class="small" href="../">${esc(a.name)} 소개 보기</a>
+</main>
+${footer(false)}
+</body>` }));
+  }
 }
 console.log(`완료: 메인 1개, 앱 ${apps.length}개`);
