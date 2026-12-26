@@ -219,3 +219,6 @@ footer{border-top:1px solid var(--line)}
 .story ul{list-style:none;margin:22px auto 0;padding:0;width:min(100%,420px);display:grid;gap:10px}
 .story li{background:#fff;border-radius:16px;padding:15px 16px;color:#44444e;word-break:keep-all}
 .story p{margin:32px 0 0;font-size:clamp(25px,3.4vw,36px);line-height:1.35;font-weight:700;color:var(--accent);white-space:pre-line}
+
+/* 홈 맨 아래 앱별 개인정보처리방침 */
+.policy a{margin-left:4px}

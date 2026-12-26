@@ -33,7 +33,7 @@ ${body}
 </html>
 `;
 const header = root => `<header class="wrap top"><a class="logo" href="${root || './'}">${esc(brand)}</a><nav aria-label="앱">${apps.map(a => `<a href="${root}${a.id}/">${esc(a.name)}</a>`).join('')}</nav></header>`;
-const footer = `<footer><div class="wrap">${contact ? `<p>전체 문의 <a href="mailto:${esc(contact)}">${esc(contact)}</a></p>` : ''}<p>© ${esc(brand)}</p></div></footer>`;
+const footer = home => `<footer><div class="wrap">${contact ? `<p>전체 문의 <a href="mailto:${esc(contact)}">${esc(contact)}</a></p>` : ''}${home ? `<p class="policy">개인정보처리방침 ${apps.filter(a => a.privacy).map(a => `<a href="${esc(a.privacy)}" ${out}>${esc(a.name)}</a>`).join('')}</p>` : ''}<p>© ${esc(brand)}</p></div></footer>`;
 const out = 'target="_blank" rel="noopener"'; // 다른 사이트는 새 탭에서 엽니다.
 const themeBox = theme ? `<section class="theme"><div class="wrap"><h2>${esc(theme.title)}</h2><p>${esc(theme.text)}</p><div class="btns"><a href="${esc(theme.link)}" ${out}>${esc(theme.label)}</a></div></div></section>` : '';
 const ask = list => list.length ? `<section class="ask"><div class="wrap"><h2>${list.length > 1 ? '앱 문의하기' : `${esc(list[0].name)} 문의하기`}</h2><p>불편한 점이나 바라는 기능을 알려주세요.</p><div class="btns">${list.map(a => `<a href="${esc(a.form)}" ${out}>${list.length > 1 ? esc(a.name) : '의견 보내기'}</a>`).join('')}</div>${list.length === 1 && list[0].privacy ? `<a class="small" href="${esc(list[0].privacy)}" ${out}>개인정보처리방침</a>` : ''}</div></section>` : '';
@@ -71,7 +71,7 @@ ${home()}
 ${ask(apps.filter(a => a.form))}
 ${themeBox}
 </main>
-${footer}
+${footer(true)}
 <script src="${ver('store.js')}"></script>
 </body>` }));
 
@@ -96,7 +96,7 @@ ${ask(a.form ? [a] : [])}
 <section class="others"><div class="wrap"><h2>${esc(brand)}의 다른 앱도 구경해 보세요</h2>${apps.filter(b => b !== a).map(b => `<a class="other" href="../${b.id}/"><img src="../img/${b.id}-icon.png" width="180" height="180" alt=""><span><b>${esc(b.name)}${b.coming ? ' <em>출시 예정</em>' : ''}</b>${esc(b.sub)}</span></a>`).join('')}</div></section>
 ${themeBox}
 </main>
-${footer}
+${footer(false)}
 ${a.coming ? '' : `<div class="bar" hidden><img src="../img/${a.id}-icon.png" width="180" height="180" alt=""><b>${esc(a.name)}</b><a data-os="ios" href="${a.ios}">App Store</a><a data-os="android" href="${esc(a.android)}">Google Play</a></div>`}
 <script src="../${ver('store.js')}"></script>
 </body>` }));
