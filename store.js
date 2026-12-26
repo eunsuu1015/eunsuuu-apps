@@ -1,8 +1,8 @@
-// 화면 이미지를 옆으로 빠르게(0.18초) 넘깁니다. 연달아 누르면 누른 만큼 더 이동합니다.
+// 화면 이미지를 옆으로 빠르게(0.35초) 넘깁니다. 연달아 누르면 누른 만큼 더 이동합니다.
 function glide(el, by, exact) {
   const from = el.scrollLeft, base = !exact && el.glideTo !== undefined ? el.glideTo : from;
   const to = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, base + by));
-  const time = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 180, start = performance.now();
+  const time = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 350, start = performance.now();
   cancelAnimationFrame(el.glideId);
   el.glideTo = to;
   el.style.scrollSnapType = 'none';
