@@ -203,6 +203,11 @@
         "src": "input",
         "alt": "시간과 기분, 메모를 고르는 기록 입력 화면"
       },
+      "shotOrder": [
+        "times",
+        "calendar",
+        "input"
+      ],
       "homeImage": {
         "src": "calendar",
         "alt": "색깔 점으로 표시된 캘린더 화면"

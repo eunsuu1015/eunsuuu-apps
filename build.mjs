@@ -72,7 +72,13 @@ const peek = (a, i = a.homeImage || a.heroImage) => screens(a, [[i.src, i.alt]],
 const home = () => `<div class="head">${header('')}<div class="wrap"><h1>${esc(homeTitle)}</h1><p>${esc(homeText)}</p></div></div><div class="wrap cards-home">${apps.map(a => `<section class="card" ${vars(a)}><div>${icon(a)}<h2>${esc(a.name)}${soonTag(a)}</h2><p class="q">${esc(a.question)}</p><p>${esc(a.sub)}</p><a class="go" href="${a.id}/" aria-label="${esc(a.name)} 자세히 보기">자세히 보기</a></div>${peek(a)}</section>`).join('')}</div>`;
 
 // 상세 아래쪽에서 옆으로 넘겨 보는 스크린샷
-const gallery = a => `<section class="shots"><div class="wrap"><h2>화면 미리보기</h2><div class="move"><button type="button" aria-label="이전 화면" onclick="this.closest('section').querySelector('.track').scrollBy({left:-460,behavior:'smooth'})"></button><button type="button" aria-label="다음 화면" onclick="this.closest('section').querySelector('.track').scrollBy({left:460,behavior:'smooth'})"></button></div></div><div class="track" tabindex="0" role="group" aria-label="${esc(a.name)} 화면 미리보기">${[...(a.heroImage ? [[a.heroImage.src, a.heroImage.alt]] : []), ...a.steps.flatMap(s => s.images)].map(i => `<button type="button" class="zoom" aria-label="${esc(i[1])} 크게 보기">${shot(a, i, '../')}</button>`).join('')}</div></section>`;
+// 순서를 바꾸려면 apps.json의 shotOrder에 앞에 올 화면부터 적습니다. 적지 않은 화면은 뒤에 원래 순서대로 나옵니다.
+const shotsOf = a => {
+  const all = [...(a.heroImage ? [[a.heroImage.src, a.heroImage.alt]] : []), ...a.steps.flatMap(s => s.images)];
+  const first = (a.shotOrder || []).map(n => all.find(i => i[0] === n));
+  return [...first, ...all.filter(i => !first.includes(i))];
+};
+const gallery = a => `<section class="shots"><div class="wrap"><h2>화면 미리보기</h2><div class="move"><button type="button" aria-label="이전 화면" onclick="glide(this.closest('section').querySelector('.track'),-404)"></button><button type="button" aria-label="다음 화면" onclick="glide(this.closest('section').querySelector('.track'),404)"></button></div></div><div class="track" tabindex="0" role="group" aria-label="${esc(a.name)} 화면 미리보기">${shotsOf(a).map(i => `<button type="button" class="zoom" aria-label="${esc(i[1])} 크게 보기">${shot(a, i, '../')}</button>`).join('')}</div></section>`;
 // 상세에 글과 함께 소개할 화면은 apps.json의 picks로 고릅니다. 나머지는 화면 미리보기에만 나옵니다.
 const story = a => a.story ? `<section class="story"><div class="wrap"><h2>이런 적 있으세요?</h2><ul>${a.story.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul><p>${esc(a.story.answer)}</p></div></section>` : '';
 const stepsOf = a => a.picks ? a.steps.filter(s => a.picks.includes(s.images[0][0])) : a.steps;

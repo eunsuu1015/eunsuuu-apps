@@ -1,3 +1,19 @@
+// 화면 이미지를 옆으로 빠르게(0.18초) 넘깁니다. 연달아 누르면 누른 만큼 더 이동합니다.
+function glide(el, by, exact) {
+  const from = el.scrollLeft, base = !exact && el.glideTo !== undefined ? el.glideTo : from;
+  const to = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, base + by));
+  const time = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 180, start = performance.now();
+  cancelAnimationFrame(el.glideId);
+  el.glideTo = to;
+  el.style.scrollSnapType = 'none';
+  const step = t => {
+    const p = time ? Math.max(0, Math.min(1, (t - start) / time)) : 1;
+    el.scrollTo({ left: from + (to - from) * (1 - (1 - p) ** 3), behavior: 'instant' });
+    if (p < 1) el.glideId = requestAnimationFrame(step);
+    else { el.style.scrollSnapType = ''; el.glideTo = undefined; }
+  };
+  el.glideId = requestAnimationFrame(step);
+}
 // 접속한 휴대폰에 맞는 스토어 버튼을 먼저, 진하게 보여줍니다.
 {
   const ua = navigator.userAgent;
@@ -42,7 +58,8 @@
     };
     const go = (i, behavior = 'smooth') => {
       now = Math.max(0, Math.min(zooms.length - 1, i));
-      slides.scrollTo({ left: now * slides.clientWidth, behavior });
+      const left = now * slides.clientWidth;
+      if (behavior === 'instant') slides.scrollTo({ left, behavior }); else glide(slides, left - slides.scrollLeft, true);
       show();
     };
     const open = i => {
