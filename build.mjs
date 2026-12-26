@@ -74,7 +74,7 @@ const home = () => `<div class="head">${header('')}<div class="wrap"><h1>${esc(h
 // 상세 아래쪽에서 옆으로 넘겨 보는 스크린샷
 // 순서를 바꾸려면 apps.json의 shotOrder에 앞에 올 화면부터 적습니다. 적지 않은 화면은 뒤에 원래 순서대로 나옵니다.
 const shotsOf = a => {
-  const all = [...(a.heroImage ? [[a.heroImage.src, a.heroImage.alt]] : []), ...a.steps.flatMap(s => s.images)];
+  const all = [...(a.heroImage ? [[a.heroImage.src, a.heroImage.alt]] : []), ...a.steps.flatMap(s => s.images)].filter(i => !a.shotHide?.includes(i[0])); // shotHide에 적은 화면은 뺍니다.
   const first = (a.shotOrder || []).map(n => all.find(i => i[0] === n));
   return [...first, ...all.filter(i => !first.includes(i))];
 };

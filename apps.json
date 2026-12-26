@@ -25,9 +25,15 @@
       "shotOrder": [
         "record",
         "todo",
-        "clear",
         "stats",
-        "light"
+        "light",
+        "dark",
+        "clear",
+        "widget-light",
+        "widget-dark"
+      ],
+      "shotHide": [
+        "badge"
       ],
       "heroImage": {
         "src": "record",
