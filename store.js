@@ -25,3 +25,54 @@
     }
   }
 }
+// 화면 미리보기를 누르면 크게 보여줍니다. 옆으로 넘기거나 화살표 키로 이동하고, 뒤로 가기로도 닫힙니다.
+{
+  const zooms = [...document.querySelectorAll('.track .zoom')];
+  if (zooms.length && window.HTMLDialogElement) {
+    const box = document.createElement('dialog');
+    box.className = 'viewer';
+    box.setAttribute('aria-label', '화면 크게 보기');
+    box.innerHTML = '<div class="slides"></div><p class="count" aria-live="polite"></p><button type="button" class="prev" aria-label="이전 화면"></button><button type="button" class="next" aria-label="다음 화면"></button><button type="button" class="close" aria-label="닫기"></button>';
+    const slides = box.querySelector('.slides'), prev = box.querySelector('.prev'), next = box.querySelector('.next');
+    let now = 0;
+    const show = () => {
+      box.querySelector('.count').textContent = `${now + 1} / ${zooms.length}`;
+      prev.disabled = now === 0;
+      next.disabled = now === zooms.length - 1;
+    };
+    const go = (i, behavior = 'smooth') => {
+      now = Math.max(0, Math.min(zooms.length - 1, i));
+      slides.scrollTo({ left: now * slides.clientWidth, behavior });
+      show();
+    };
+    const open = i => {
+      if (!slides.children.length) for (const z of zooms) {
+        const slide = document.createElement('div'), img = z.querySelector('img').cloneNode();
+        slide.className = 'slide';
+        img.loading = 'eager';
+        slide.append(img);
+        slides.append(slide);
+      }
+      box.showModal();
+      history.pushState({ viewer: true }, '');
+      go(i, 'instant');
+    };
+    const close = () => history.state?.viewer ? history.back() : box.close();
+    document.body.append(box);
+    zooms.forEach((z, i) => z.addEventListener('click', () => open(i)));
+    addEventListener('popstate', () => box.open && box.close());
+    prev.onclick = () => go(now - 1);
+    next.onclick = () => go(now + 1);
+    box.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    box.addEventListener('click', e => { if (e.target.matches('.slide, .close')) close(); });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(now + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    let timer;
+    slides.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (box.open) { now = Math.round(slides.scrollLeft / slides.clientWidth); show(); } }, 120);
+    });
+    addEventListener('resize', () => box.open && go(now, 'instant'));
+  }
+}
