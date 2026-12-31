@@ -149,12 +149,12 @@
       "android": "https://play.google.com/store/apps/details?id=com.tistory.es1015.poopoolog",
       "steps": [
         {
-          "title": "오늘 컨디션,\n색으로 콕",
-          "text": "좋음, 보통, 나쁨이 색깔 점으로 표시돼 한 달이 한눈에 보여요.",
+          "title": "시간과 기분만\n콕 고르면 끝",
+          "text": "메모는 남기고 싶을 때만 적어도 돼요.",
           "images": [
             [
-              "calendar",
-              "색깔 점으로 표시된 캘린더 화면"
+              "input",
+              "시간과 기분, 메모를 고르는 기록 입력 화면"
             ]
           ]
         },
@@ -213,8 +213,8 @@
       "form": "https://forms.gle/gnwig1cxcVw69Jxu6",
       "privacy": "https://nostalgic-newt-a7e.notion.site/366bfa1e647780e0a967f2409129fdf9",
       "heroImage": {
-        "src": "input",
-        "alt": "시간과 기분, 메모를 고르는 기록 입력 화면"
+        "src": "calendar",
+        "alt": "색깔 점으로 표시된 캘린더 화면"
       },
       "shotOrder": [
         "times",
@@ -226,7 +226,7 @@
         "alt": "색깔 점으로 표시된 캘린더 화면"
       },
       "picks": [
-        "calendar",
+        "input",
         "timeline",
         "stats"
       ],
