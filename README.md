@@ -6,4 +6,4 @@
 - 디자인: `style.css`
 - 수정한 뒤 `node build.mjs`를 실행하면 페이지가 다시 만들어집니다.
 
-- 개인정보처리방침: `privacy/<앱>.md`. 노션에서 고쳤다면 `node privacy/sync.mjs`로 다시 받아온 뒤 `node build.mjs`를 실행합니다.
+- 개인정보처리방침: `privacy/<앱>.md`. 노션에서 고쳤다면 `node privacy/sync.mjs`로 다시 받아온 뒤 `node build.mjs`를 실행합니다. `apps.json`에 `privacyFixed: true`가 있는 앱(시간쌓기)은 노션에서 받아오지 않고 `privacy/<앱>.md`를 직접 고칩니다.

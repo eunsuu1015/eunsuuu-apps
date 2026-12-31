@@ -1,7 +1,7 @@
 // 노션의 개인정보처리방침을 privacy/<앱>.md로 받아옵니다. `node privacy/sync.mjs` 다음 `node build.mjs`
 import { readFileSync, writeFileSync } from 'node:fs';
 const { apps } = JSON.parse(readFileSync('apps.json', 'utf8'));
-for (const a of apps.filter(a => a.privacy)) {
+for (const a of apps.filter(a => a.privacy && !a.privacyFixed)) {
   const url = new URL(a.privacy);
   const id = url.pathname.slice(-32).replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, '$1-$2-$3-$4-$5');
   const blocks = {};
