@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhotoDash Privacy Policy</title>
+<meta name="description" content="Privacy Policy for the PhotoDash app.">
+<link rel="canonical" href="https://app.eunsuuu.com/en/photodash/privacy/">
+<link rel="alternate" hreflang="ko" href="https://app.eunsuuu.com/photodash/privacy/">
+<link rel="alternate" hreflang="en" href="https://app.eunsuuu.com/en/photodash/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="eunsuuu">
+<meta property="og:title" content="PhotoDash Privacy Policy">
+<meta property="og:description" content="Privacy Policy for the PhotoDash app.">
+<meta property="og:url" content="https://app.eunsuuu.com/en/photodash/privacy/">
+<meta name="theme-color" content="#ffffff">
+<script>{
+const root = document.documentElement, system = matchMedia('(prefers-color-scheme:dark)');
+const bar = document.querySelector('meta[name=theme-color]'), light = bar.content;
+let saved = null;
+const apply = () => {
+try { saved = localStorage.getItem('theme'); } catch {}
+const dark = saved ? saved === 'dark' : system.matches;
+root.dataset.theme = dark ? 'dark' : 'light';
+bar.content = !dark ? light : light === '#f6f6f8' ? '#1d1d22' : '#141417'; // 홈은 배경이 조금 더 밝아요.
+for (const b of document.querySelectorAll('.mode')) b.title = b.ariaLabel = root.lang === 'en' ? `Switch to ${dark ? 'light' : 'dark'} mode` : `${dark ? '밝은' : '어두운'} 화면으로 바꾸기`;
+};
+apply();
+document.addEventListener('DOMContentLoaded', apply);
+addEventListener('pageshow', e => e.persisted && apply());
+addEventListener('storage', apply);
+system.addEventListener?.('change', apply);
+document.addEventListener('click', e => {
+if (!e.target.closest?.('.mode')) return;
+const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+saved = next === (system.matches ? 'dark' : 'light') ? null : next;
+try { saved ? localStorage.setItem('theme', saved) : localStorage.removeItem('theme'); } catch {}
+apply();
+});
+}</script>
+<link rel="icon" href="../../../img/todondone-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../../style.css?v=1c803b72">
+</head>
+<body style="--bg:#eaf3ff;--ink:#1d1f22;--accent-light:#0a5cc9;--accent-dark:#8ab8ff">
+<header class="wrap top"><a class="logo" href="../../">eunsuuu</a><nav aria-label="Apps"><a href="../../todondone/">TodoNDone</a><a href="../../poopoolog/">PooPooLog</a><a href="../../timestack/">TimeBricks</a></nav><a class="lang" href="../../../photodash/privacy/" hreflang="ko" lang="ko" aria-label="한국어로 보기">한국어</a><button type="button" class="mode" aria-label="Change brightness"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></header>
+<main class="doc">
+<h1>PhotoDash Privacy Policy</h1>
+<p>Effective: January 2, 2027</p><p>PhotoDash has no account or sign-in and does not collect personal information. It uses no ads, analytics or tracking tools.</p><ul><li>Photos, videos and albums are handled only on your device, to show them and to move, favorite or delete them as you choose.</li><li>Your Kept and To Delete lists, last position and app settings are stored on your device and removed when you delete the app.</li><li>Identifiers of items organized for free are kept in the device keychain and remain after you delete the app.</li><li>With iCloud Photos, originals that are not on the device are downloaded from Apple's iCloud.</li><li>Photo access (Full Access) is required. Payments are handled by Apple; the developer cannot see your payment details.</li><li>We do not share or sell information. If you email us, your address and message are used only to reply and improve the app.</li></ul><p>Contact: 0062dmstn@naver.com</p>
+<a class="small" href="../../../photodash/privacy/" hreflang="ko">View the Korean original</a>
+</main>
+<footer><div class="wrap"><p>Contact <a href="mailto:0062dmstn@naver.com">0062dmstn@naver.com</a></p><p>© eunsuuu</p></div></footer>
+</body>
+</html>

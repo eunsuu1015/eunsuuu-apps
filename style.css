@@ -276,3 +276,7 @@ html:has(.viewer[open]){overflow:hidden}
 @media(max-width:519px){:lang(en) .top{flex-wrap:wrap;gap:0 16px}:lang(en) .top .logo{margin-right:auto}:lang(en) .top nav{order:1;width:100%;justify-content:center;gap:20px;font-size:15px}}
 :lang(en) .step h2.t{white-space:normal;text-wrap:balance}:lang(en) .story li{text-wrap:balance}
 footer p{flex-wrap:wrap}@media(max-width:759px){footer p{justify-content:center;column-gap:8px;row-gap:0}}
+
+/* 방침 페이지 아래의 영어, 일본어 */
+.doc hr{margin:44px 0 0;border:0;border-top:1px solid var(--line)}.doc section[lang]{word-break:normal}
+[lang=ja]{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}

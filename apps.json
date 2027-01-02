@@ -389,5 +389,19 @@
       ]
     }
   ],
-  "homeText": "해낸 일, 몸의 리듬, 집중한 시간.\n가볍게 남기면 한눈에 보여요."
+  "homeText": "해낸 일, 몸의 리듬, 집중한 시간.\n가볍게 남기면 한눈에 보여요.",
+  "policyOnly": [
+    {
+      "id": "photodash",
+      "name": "쓱포토",
+      "desc": "쓱포토(PhotoDash) 앱의 개인정보처리방침이에요.",
+      "en": {
+        "name": "PhotoDash"
+      },
+      "bg": "#eaf3ff",
+      "ink": "#1d1f22",
+      "accent": "#0a5cc9",
+      "accentDark": "#8ab8ff"
+    }
+  ]
 }

@@ -41,11 +41,11 @@ const page = ({ title, desc, path, image, root, body, theme }) => `<!DOCTYPE htm
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${siteUrl}/${home}${path}">
-<meta property="og:image" content="${siteUrl}/${ver(`img/${image.replace('.png', `${en ? '-en' : ''}.png`)}`)}">
+${image ? `<meta property="og:image" content="${siteUrl}/${ver(`img/${image.replace('.png', `${en ? '-en' : ''}.png`)}`)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${theme}">
+` : ''}<meta name="theme-color" content="${theme}">
 <script>${themeJs}</script>
 <link rel="icon" href="${up}${root}img/todondone-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -160,13 +160,31 @@ ${footer(false)}
 </body>` }));
   }
 }
+
+// 아직 소개 페이지가 없는 앱의 방침. 한국어 페이지 아래에 영어(privacy/en), 일본어(privacy/ja)도 함께 나옵니다.
+for (const x of korean.policyOnly || []) {
+  const a = { ...x, ...(en && x.en) }, root = '../../';
+  const section = l => { const f = `privacy/${l}/${x.id}.md`; if (!existsSync(f)) return ''; const lines = readFileSync(f, 'utf8').trim().split(/\r?\n/); return `\n<section lang="${l}">\n<h2>${esc(lines[0].slice(2))}</h2>${policyHtml(lines.slice(1))}\n</section>`; };
+  mkdirSync(`${home}${a.id}/privacy`, { recursive: true });
+  writeFileSync(`${home}${a.id}/privacy/index.html`, page({
+    title: t.policyOf(a.name), desc: en ? t.policyDesc(a.name) : a.desc, path: `${a.id}/privacy/`, root, theme: '#ffffff',
+    body: `<body ${vars(a)}>
+${header(root, `${a.id}/privacy/`)}
+<main class="doc">
+<h1>${esc(t.policyOf(a.name))}</h1>
+${policyHtml(policy(a))}
+${en ? `<a class="small" href="${up}${root}${a.id}/privacy/" hreflang="ko">${t.original}</a>` : `<hr>${section('en')}${section('ja')}`}
+</main>
+${footer(false)}
+</body>` }));
+}
 };
 build('ko');
 build('en');
 
 // 한국어 방침의 시행일이 바뀌었는데 영어 번역이 그대로면 알려줍니다.
 const month = 'January February March April May June July August September October November December'.split(' ');
-for (const a of korean.apps) {
+for (const a of [...korean.apps, ...korean.policyOnly || []]) {
   const ko = readFileSync(`privacy/${a.id}.md`, 'utf8').match(/시행일자:?\**:? *(\d+)년 (\d+)월 (\d+)일/), en = readFileSync(`privacy/en/${a.id}.md`, 'utf8');
   if (!ko || !en.includes(`${month[ko[2] - 1]} ${+ko[3]}, ${ko[1]}`)) console.warn(`확인 필요: ${a.name} 영어 방침(privacy/en/${a.id}.md)의 시행일이 한국어와 달라요`);
 }
