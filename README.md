@@ -8,3 +8,4 @@
 
 - 개인정보처리방침: `privacy/<앱>.md`. 노션에서 고쳤다면 `node privacy/sync.mjs`로 다시 받아온 뒤 `node build.mjs`를 실행합니다. `apps.json`에 `privacyFixed: true`가 있는 앱(시간쌓기)은 노션에서 받아오지 않고 `privacy/<앱>.md`를 직접 고칩니다.
 - 다크 모드: 색은 `style.css` 맨 위와 `apps.json`의 `accentDark`, 켜고 끄는 동작은 `theme.js`. 고친 뒤 `node build.mjs`를 실행합니다.
+- 영어 페이지(/en/): 문구는 `apps.en.json`, 방침은 `privacy/en/<앱>.md`. 한국어를 고치면 영어도 같이 고칩니다. 번역이 빠지면 `node build.mjs`가 알려줍니다.

@@ -45,10 +45,11 @@ function glide(el, by, exact) {
 {
   const zooms = [...document.querySelectorAll('.track .zoom')];
   if (zooms.length && window.HTMLDialogElement) {
+    const [view, back, forward, shut] = document.documentElement.lang === 'en' ? ['Screenshot viewer', 'Previous screen', 'Next screen', 'Close'] : ['화면 크게 보기', '이전 화면', '다음 화면', '닫기'];
     const box = document.createElement('dialog');
     box.className = 'viewer';
-    box.setAttribute('aria-label', '화면 크게 보기');
-    box.innerHTML = '<div class="slides"></div><p class="count" aria-live="polite"></p><button type="button" class="prev" aria-label="이전 화면"></button><button type="button" class="next" aria-label="다음 화면"></button><button type="button" class="close" aria-label="닫기"></button>';
+    box.setAttribute('aria-label', view);
+    box.innerHTML = `<div class="slides"></div><p class="count" aria-live="polite"></p><button type="button" class="prev" aria-label="${back}"></button><button type="button" class="next" aria-label="${forward}"></button><button type="button" class="close" aria-label="${shut}"></button>`;
     const slides = box.querySelector('.slides'), prev = box.querySelector('.prev'), next = box.querySelector('.next');
     let now = 0;
     const show = () => {

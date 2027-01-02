@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TodoNDone Privacy Policy</title>
+<meta name="description" content="Privacy Policy for the TodoNDone app.">
+<link rel="canonical" href="https://app.eunsuuu.com/en/todondone/privacy/">
+<link rel="alternate" hreflang="ko" href="https://app.eunsuuu.com/todondone/privacy/">
+<link rel="alternate" hreflang="en" href="https://app.eunsuuu.com/en/todondone/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="eunsuuu">
+<meta property="og:title" content="TodoNDone Privacy Policy">
+<meta property="og:description" content="Privacy Policy for the TodoNDone app.">
+<meta property="og:url" content="https://app.eunsuuu.com/en/todondone/privacy/">
+<meta property="og:image" content="https://app.eunsuuu.com/img/og-todondone-en.png?v=6afcc189">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<script>{
+const root = document.documentElement, system = matchMedia('(prefers-color-scheme:dark)');
+const bar = document.querySelector('meta[name=theme-color]'), light = bar.content;
+let saved = null;
+const apply = () => {
+try { saved = localStorage.getItem('theme'); } catch {}
+const dark = saved ? saved === 'dark' : system.matches;
+root.dataset.theme = dark ? 'dark' : 'light';
+bar.content = !dark ? light : light === '#f6f6f8' ? '#1d1d22' : '#141417'; // 홈은 배경이 조금 더 밝아요.
+for (const b of document.querySelectorAll('.mode')) b.title = b.ariaLabel = root.lang === 'en' ? `Switch to ${dark ? 'light' : 'dark'} mode` : `${dark ? '밝은' : '어두운'} 화면으로 바꾸기`;
+};
+apply();
+document.addEventListener('DOMContentLoaded', apply);
+addEventListener('pageshow', e => e.persisted && apply());
+addEventListener('storage', apply);
+system.addEventListener?.('change', apply);
+document.addEventListener('click', e => {
+if (!e.target.closest?.('.mode')) return;
+const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+saved = next === (system.matches ? 'dark' : 'light') ? null : next;
+try { saved ? localStorage.setItem('theme', saved) : localStorage.removeItem('theme'); } catch {}
+apply();
+});
+}</script>
+<link rel="icon" href="../../../img/todondone-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../../style.css?v=b3776828">
+</head>
+<body style="--bg:#e6dffb;--ink:#241a4d;--accent-light:#5f49e0;--accent-dark:#b0a3ff">
+<header class="wrap top"><a class="logo" href="../../">eunsuuu</a><nav aria-label="Apps"><a href="../../todondone/">TodoNDone</a><a href="../../poopoolog/">PooPooLog</a><a href="../../timestack/">TimeBricks</a></nav><a class="lang" href="../../../todondone/privacy/" hreflang="ko" lang="ko" aria-label="한국어로 보기">한국어</a><button type="button" class="mode" aria-label="Change brightness"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></header>
+<main class="doc">
+<h1>TodoNDone Privacy Policy</h1>
+<p class="translated">This is an English translation. <a href="../../../todondone/privacy/" hreflang="ko">View the Korean original</a></p>
+<p>'eunsuuu' (the &quot;Developer&quot;) values your privacy and complies with applicable laws, including Korea's Personal Information Protection Act. This Privacy Policy explains how the information you provide is used and what is done to protect it.</p><h2>1. Purpose of processing and information collected</h2><p>The app 'TodoNDone' (투두앤던) does not require you to sign up or log in. The goals, sections, records of things done, notes, badges and app settings you enter are stored only in your device's storage (local database) and are not sent to the Developer's servers. The Developer cannot see this information and does not collect it.</p><p>However, the app uses Google Firebase (Google Firebase Remote Config) to show notices and update information when it starts. In this process, the following information may be processed automatically by Google.</p><ul><li>Information processed: Firebase installation ID (a value that identifies the app installation), app version, device information (model name, OS version)</li><li>Purpose: showing notices and update information when the app starts</li><li>The goals, records and other content you enter are not sent.</li><li>Without an internet connection, only the notice pop-up is not shown. All other features work as usual.</li></ul><h2>2. Permissions and features the app uses</h2><ul><li><b>Notifications</b>: The app asks for notification permission to send morning and evening to-do reminders and a Sunday review reminder. Notifications are created and scheduled on your device and are not sent elsewhere. You can turn them off at any time in the app under [More &gt; Notifications] or in your phone's settings.</li><li><b>Saving and choosing files (data export and import)</b>: When you use [More &gt; Export/Import data], the app accesses only the location and file you choose. You are in charge of keeping and sharing the exported file (.json).</li><li><b>Internet</b>: Used only to receive the notice pop-up information described in section 1.</li></ul><h2>3. How long information is processed and kept</h2><ul><li><b>App data</b>: 'TodoNDone' does not store your data on a server. All data exists only on your device and is permanently deleted right away when you delete the app or run [More &gt; Reset data].</li><li><b>Device backup</b>: If Android's built-in backup is on, app data may be included in your Google Account backup. Google processes this backup according to your Google Account settings, and the Developer cannot see it. You can turn backup off in your phone's settings.</li><li><b>Information processed by Firebase</b>: The retention period follows Google's Privacy Policy.</li><li><b>Feedback</b>: What you enter yourself under More &gt; Send feedback (such as an email address for a reply) is used only to answer you and improve the app, and is deleted without delay once that purpose is met.</li></ul><h2>4. Sharing with third parties and outsourcing</h2><p>The Developer does not collect or store your personal information on a server, and so does not provide it to third parties. The following external service is used to provide app features.</p><ul><li>Service provider: Google LLC (Google Firebase)</li><li>Outsourced work: providing notices and update information when the app starts</li><li>Information processed: Firebase installation ID, app version, device information</li><li>Reference: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li></ul><h2>5. Your rights and how to use them</h2><p>You can delete the data stored on your device at any time by deleting the app or running [More &gt; Reset data]. Notifications can be turned off in the app settings or your phone's settings, and Android device backup can be turned off in your phone's settings.</p><h2>6. How and when personal information is destroyed</h2><p>All 'TodoNDone' data is stored only on your device and is destroyed as soon as you delete the app or reset the data. Information received as feedback is deleted without delay once your inquiry has been handled.</p><h2>7. Advertising</h2><p>'TodoNDone' currently shows no ads and does not collect advertising identifiers (advertising IDs). If ads are introduced in the future, this policy will be updated beforehand and you will be told through the app.</p><h2>8. Privacy officer and contact</h2><p>The following privacy officer is designated to handle questions and complaints about your personal information.</p><ul><li>Name/nickname: EunSu Park / eunsuuu</li><li>Email: <a href="mailto:0062dmstn@naver.com">0062dmstn@naver.com</a></li></ul><h2>9. Changes to this Privacy Policy</h2><p>This Privacy Policy applies from its effective date. If anything is added, removed or corrected because of changes in the law or this policy, you will be told through an app update or a relevant screen.</p><ul><li>Announced: December 1, 2026</li><li>Effective: December 1, 2026</li></ul>
+<a class="small" href="../">About TodoNDone</a>
+</main>
+<footer><div class="wrap"><p>Contact <a href="mailto:0062dmstn@naver.com">0062dmstn@naver.com</a></p><p>© eunsuuu</p></div></footer>
+</body>
+</html>

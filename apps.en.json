@@ -1,0 +1,116 @@
+{
+  "brand": "eunsuuu",
+  "homeTitle": "See where\nyour day went",
+  "homeText": "Things done, body rhythms, focused hours.\nJot them down and see it all at a glance.",
+  "theme": {
+    "title": "Like dressing up your phone?",
+    "text": "I also make KakaoTalk themes.",
+    "label": "See the themes"
+  },
+  "apps": {
+    "todondone": {
+      "name": "TodoNDone",
+      "label": "To-do + done list",
+      "sub": "Your to-do list and done list in one app",
+      "question": "What did I do today?",
+      "headline": "Same old day.\nWhat did I even do?",
+      "intro": "Keep what you need to do and what you’re proud to have done, together in TodoNDone.",
+      "alt": "The purple TodoNDone character smiling and hugging a check mark",
+      "story": {
+        "lines": ["I was busy all day, but it feels like I did nothing", "My to-do list only shows what I didn’t finish", "Things I did off-plan never get counted"],
+        "answer": "When what you did stays,\nyour day looks different"
+      },
+      "steps": {
+        "todo": ["Organize tasks\nyour way", "Split them into sections and subtasks, and set due dates, repeats and priorities."],
+        "clear": ["Check it off,\nand it’s recorded", "Finished to-dos collect in your record automatically. Add anything unplanned in a single line."],
+        "widget-light": ["Right on your\nhome screen", "See today’s to-dos and your streak with widgets, without opening the app."],
+        "stats": ["Your consistency\nat a glance", "Look back on how much you did by week, month and year."],
+        "badge": ["Fun to collect\nas you go", "Earn badges for streaks and completed items."],
+        "light": ["Colors and mood\nto your taste", "Choose from 8 theme colors and dark mode."]
+      },
+      "alts": {
+        "record": "TodoNDone screen with 7 things done today",
+        "todo": "To-do screen organized by section",
+        "clear": "Celebration screen after finishing all of today’s to-dos",
+        "widget-light": "Light home screen widgets",
+        "widget-dark": "Dark home screen widgets",
+        "stats": "Statistics screen showing 28 items completed this week",
+        "badge": "Screen showing collected badges",
+        "light": "Settings screen with the purple theme",
+        "dark": "Settings screen in dark mode with the green theme"
+      },
+      "endTitle": "It’s okay if you\ndidn’t finish it all",
+      "note": "Your records stay on your device, and you can export and import them as a file.",
+      "soon": [{ "title": "Use it on your PC", "text": "The plan is to let you sign in and use it on the web too. There’s no date yet." }]
+    },
+    "poopoolog": {
+      "name": "PooPooLog",
+      "sub": "The simplest bowel movement log",
+      "question": "When did I last go?",
+      "headline": "When was the last\ntime I went?",
+      "intro": "Log a bathroom visit in 3 seconds. Get to know your body’s rhythm with a calendar and stats.",
+      "alt": "PooPooLog illustration of a sprout growing from a toilet paper roll",
+      "story": {
+        "lines": ["I can’t remember when it started feeling off", "It happens every day, so I forget right away", "Writing down the details is a hassle"],
+        "answer": "Just 3 seconds each time\nreveals your body’s rhythm"
+      },
+      "steps": {
+        "input": ["Pick the time and\nmood, and done", "Add a note only when you feel like it."],
+        "times": ["Even the time,\nat a glance", "Expand the calendar to see the time of every visit, day by day."],
+        "timeline": ["Your bathroom diary,\nline by line", "Scroll through in order, and filter to just the records you want."],
+        "stats": ["Find your\ngolden hour", "See how often you go, how it felt and your usual times, so it’s easier to notice when something changes."],
+        "hours": ["A closer look\nby hour", "Compare when you go most, from early morning to evening."],
+        "dark": ["Dark mode,\ndone right", "Log comfortably in the dark without the glare."]
+      },
+      "alts": {
+        "calendar": "Calendar screen marked with colored dots",
+        "input": "Entry screen for choosing time, mood and notes",
+        "times": "Expanded calendar screen with times on each day",
+        "timeline": "Timeline screen with records listed by date",
+        "stats": "Statistics screen with mood breakdown and visits by hour",
+        "hours": "Screen comparing visits by hour with bars",
+        "dark": "Calendar screen in dark mode"
+      },
+      "note": "Your records stay on your device."
+    },
+    "timestack": {
+      "name": "TimeBricks",
+      "coming": "Coming soon",
+      "label": "Focus time log",
+      "sub": "Stack your study and work time in blocks",
+      "question": "How much did I get done?",
+      "headline": "I sat here for hours.\nHow much did I do?",
+      "intro": "Stack only the time you truly focused on study and work, and see today’s real total.",
+      "alt": "TimeBricks illustration of three colorful stacked blocks",
+      "story": {
+        "lines": ["I sat all day but don’t know how much I did", "Not seeing results right away makes me anxious", "Today’s effort doesn’t show"],
+        "answer": "As focused time stacks up,\nyour effort shows"
+      },
+      "steps": {
+        "timer": ["Press start and\nfocus time stacks up", "It records until you stop, and shows how long is left to your goal."],
+        "quick": ["Set a time and\nstart right away", "You get an alert when time is up, and it saves automatically."],
+        "day": ["Your day,\nin order", "See what you did and when at a glance."],
+        "week": ["How much did you\nstack this week?", "Compare by day and by task, and see how close you are to your goals."],
+        "month": ["A month of records\non one calendar", "Each day takes the color of the task you did most, and gets deeper the longer you worked."],
+        "sage": ["4 themes in\ncolors you’ll like", "Choose from Peach, Sage, Lavender and Ocean."],
+        "dark": ["Dark mode,\neasy on the eyes", "Pick light or dark in every theme."],
+        "widget-light": ["Right on your\nhome screen", "Check today’s time and start right from a widget."]
+      },
+      "alts": {
+        "home": "Home screen with today’s stacked time and task list",
+        "timer": "Timer screen measuring focus time",
+        "quick": "Quick task timer showing time left and end time",
+        "day": "Daily statistics screen with records by time and goals by task",
+        "week": "Weekly statistics screen with time by day and goals by task",
+        "month": "Monthly statistics screen with days colored by task",
+        "sage": "Home screen in the green Sage theme",
+        "lavender": "Home screen in the purple Lavender theme",
+        "ocean": "Home screen in the blue Ocean theme",
+        "dark": "Home screen in dark mode",
+        "widget-light": "Light home screen widgets",
+        "widget-dark": "Dark home screen widgets"
+      },
+      "note": "You’ll be able to get it right here once it’s out."
+    }
+  }
+}

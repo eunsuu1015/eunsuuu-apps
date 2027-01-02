@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TimeBricks Privacy Policy</title>
+<meta name="description" content="Privacy Policy for the TimeBricks app.">
+<link rel="canonical" href="https://app.eunsuuu.com/en/timestack/privacy/">
+<link rel="alternate" hreflang="ko" href="https://app.eunsuuu.com/timestack/privacy/">
+<link rel="alternate" hreflang="en" href="https://app.eunsuuu.com/en/timestack/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="eunsuuu">
+<meta property="og:title" content="TimeBricks Privacy Policy">
+<meta property="og:description" content="Privacy Policy for the TimeBricks app.">
+<meta property="og:url" content="https://app.eunsuuu.com/en/timestack/privacy/">
+<meta property="og:image" content="https://app.eunsuuu.com/img/og-timestack-en.png?v=b551d6be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<script>{
+const root = document.documentElement, system = matchMedia('(prefers-color-scheme:dark)');
+const bar = document.querySelector('meta[name=theme-color]'), light = bar.content;
+let saved = null;
+const apply = () => {
+try { saved = localStorage.getItem('theme'); } catch {}
+const dark = saved ? saved === 'dark' : system.matches;
+root.dataset.theme = dark ? 'dark' : 'light';
+bar.content = !dark ? light : light === '#f6f6f8' ? '#1d1d22' : '#141417'; // 홈은 배경이 조금 더 밝아요.
+for (const b of document.querySelectorAll('.mode')) b.title = b.ariaLabel = root.lang === 'en' ? `Switch to ${dark ? 'light' : 'dark'} mode` : `${dark ? '밝은' : '어두운'} 화면으로 바꾸기`;
+};
+apply();
+document.addEventListener('DOMContentLoaded', apply);
+addEventListener('pageshow', e => e.persisted && apply());
+addEventListener('storage', apply);
+system.addEventListener?.('change', apply);
+document.addEventListener('click', e => {
+if (!e.target.closest?.('.mode')) return;
+const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+saved = next === (system.matches ? 'dark' : 'light') ? null : next;
+try { saved ? localStorage.setItem('theme', saved) : localStorage.removeItem('theme'); } catch {}
+apply();
+});
+}</script>
+<link rel="icon" href="../../../img/todondone-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../../style.css?v=b3776828">
+</head>
+<body style="--bg:#f7e6df;--ink:#1f1d1d;--accent-light:#a04f35;--accent-dark:#f0a88b">
+<header class="wrap top"><a class="logo" href="../../">eunsuuu</a><nav aria-label="Apps"><a href="../../todondone/">TodoNDone</a><a href="../../poopoolog/">PooPooLog</a><a href="../../timestack/">TimeBricks</a></nav><a class="lang" href="../../../timestack/privacy/" hreflang="ko" lang="ko" aria-label="한국어로 보기">한국어</a><button type="button" class="mode" aria-label="Change brightness"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></header>
+<main class="doc">
+<h1>TimeBricks Privacy Policy</h1>
+<p class="translated">This is an English translation. <a href="../../../timestack/privacy/" hreflang="ko">View the Korean original</a></p>
+<p>Effective date: December 31, 2026</p><p>eunsuuu values the privacy of everyone who uses the 'TimeBricks' (시간쌓기) app (the &quot;App&quot;) and complies with applicable laws, including Korea's Personal Information Protection Act. This policy explains what information the App handles and how.</p><h2>1. Personal information collected</h2><p>The App has no sign-up or login, and does not collect personal information such as your name, email address or phone number.</p><p><b>Information stored only on your device</b></p><p>The following information you enter in the App is stored only on your device. It is not sent to the developer's servers or anywhere else, and the developer cannot see it.</p><ul><li>Task information: task name, color, goal, active days</li><li>Record information: start and end times, paused time, notes</li><li>App settings: theme, notification settings and so on</li><li>Home screen widget information: today's stacked time and task names and colors shown in the widget (shared only with the widget, within your device)</li></ul><p><b>Information processed automatically (Firebase Remote Config)</b></p><p>The App uses Google's Firebase Remote Config to show update information and notices. In this process, the following information may be sent to Google's servers.</p><ul><li>App installation identifier (Firebase installation ID)</li><li>App version, operating system type and version, device language and country settings</li></ul><p>This information cannot identify you and is used only to fetch update and notice settings. The developer cannot learn your records or how you use the App from it.</p><h2>2. Purpose of use</h2><ul><li>Providing App features such as time records, statistics and notifications</li><li>Showing update information and notices</li></ul><h2>3. Retention and deletion</h2><ul><li>Information on your device is deleted when you erase it in the App or delete the App.</li><li>Information processed by Firebase follows Google's retention policy.</li></ul><h2>4. Sharing with third parties and outsourcing</h2><p>The developer does not provide or sell your information to third parties.</p><p>The following service is used for update information and notices.</p><div class="scroll" tabindex="0"><table><tr><th>Recipient</th><th>Purpose</th><th>Information</th></tr><tr><td>Google LLC (Firebase Remote Config)</td><td>Delivering update and notice settings</td><td>Automatically processed information in section 1</td></tr></table></div><p>You can see how Google handles personal information in the Google Privacy Policy (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a>) and the Firebase privacy information (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">https://firebase.google.com/support/privacy</a>).</p><h2>5. Backup files</h2><p>Files exported with 'Backup &amp; restore' in Settings are saved where you choose (the Files app, a cloud drive, a messenger and so on). The App does not send these files to the developer. The files contain your tasks, records and notes, so please take care when keeping and sharing them.</p><h2>6. App permissions</h2><div class="scroll" tabindex="0"><table><tr><th>Permission</th><th>Reason</th><th>Required?</th></tr><tr><td>Notifications</td><td>Long recordings, timer end, days without records, break reminders, recording-in-progress display (status bar and lock screen; Live Activities on iPhone)</td><td>Optional (the App works without it)</td></tr><tr><td>Exact alarms (Android)</td><td>Alerting you exactly when a quick task timer ends</td><td>Optional</td></tr><tr><td>Run after restart (Android)</td><td>Rescheduling notifications after the phone is turned back on</td><td>Automatic</td></tr></table></div><p>You can change permissions at any time in your phone's settings.</p><h2>7. Your rights</h2><p>You manage the information on your device yourself. You can edit or delete records and tasks in the App, erase all tasks and records at once with 'Reset data' in Settings, and everything is erased when you delete the App.</p><h2>8. Children's personal information</h2><p>The App does not collect personal information, and so does not separately collect personal information from children under 14.</p><h2>9. Privacy officer and contact</h2><ul><li>Officer: EunSu Park / eunsuuu</li><li>Email: 0062dmstn@naver.com</li></ul><h2>10. Changes to this Privacy Policy</h2><p>This Privacy Policy applies from its effective date. If anything is added, removed or corrected because of changes in the law or this policy, you will be told through an app update or a relevant screen.</p><ul><li>Announced: December 31, 2026</li><li>Effective: December 31, 2026</li><li>Previous policy: effective December 16, 2026</li></ul>
+<a class="small" href="../">About TimeBricks</a>
+</main>
+<footer><div class="wrap"><p>Contact <a href="mailto:0062dmstn@naver.com">0062dmstn@naver.com</a></p><p>© eunsuuu</p></div></footer>
+</body>
+</html>

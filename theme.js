@@ -9,7 +9,7 @@
     const dark = saved ? saved === 'dark' : system.matches;
     root.dataset.theme = dark ? 'dark' : 'light';
     bar.content = !dark ? light : light === '#f6f6f8' ? '#1d1d22' : '#141417'; // 홈은 배경이 조금 더 밝아요.
-    for (const b of document.querySelectorAll('.mode')) b.title = b.ariaLabel = dark ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기';
+    for (const b of document.querySelectorAll('.mode')) b.title = b.ariaLabel = root.lang === 'en' ? `Switch to ${dark ? 'light' : 'dark'} mode` : `${dark ? '밝은' : '어두운'} 화면으로 바꾸기`;
   };
   apply();
   document.addEventListener('DOMContentLoaded', apply);

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PooPooLog - The simplest bowel movement log</title>
+<meta name="description" content="Log a bathroom visit in 3 seconds. Get to know your body’s rhythm with a calendar and stats.">
+<link rel="canonical" href="https://app.eunsuuu.com/en/poopoolog/">
+<link rel="alternate" hreflang="ko" href="https://app.eunsuuu.com/poopoolog/">
+<link rel="alternate" hreflang="en" href="https://app.eunsuuu.com/en/poopoolog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="eunsuuu">
+<meta property="og:title" content="PooPooLog - The simplest bowel movement log">
+<meta property="og:description" content="Log a bathroom visit in 3 seconds. Get to know your body’s rhythm with a calendar and stats.">
+<meta property="og:url" content="https://app.eunsuuu.com/en/poopoolog/">
+<meta property="og:image" content="https://app.eunsuuu.com/img/og-poopoolog-en.png?v=9f0f9734">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<script>{
+const root = document.documentElement, system = matchMedia('(prefers-color-scheme:dark)');
+const bar = document.querySelector('meta[name=theme-color]'), light = bar.content;
+let saved = null;
+const apply = () => {
+try { saved = localStorage.getItem('theme'); } catch {}
+const dark = saved ? saved === 'dark' : system.matches;
+root.dataset.theme = dark ? 'dark' : 'light';
+bar.content = !dark ? light : light === '#f6f6f8' ? '#1d1d22' : '#141417'; // 홈은 배경이 조금 더 밝아요.
+for (const b of document.querySelectorAll('.mode')) b.title = b.ariaLabel = root.lang === 'en' ? `Switch to ${dark ? 'light' : 'dark'} mode` : `${dark ? '밝은' : '어두운'} 화면으로 바꾸기`;
+};
+apply();
+document.addEventListener('DOMContentLoaded', apply);
+addEventListener('pageshow', e => e.persisted && apply());
+addEventListener('storage', apply);
+system.addEventListener?.('change', apply);
+document.addEventListener('click', e => {
+if (!e.target.closest?.('.mode')) return;
+const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+saved = next === (system.matches ? 'dark' : 'light') ? null : next;
+try { saved ? localStorage.setItem('theme', saved) : localStorage.removeItem('theme'); } catch {}
+apply();
+});
+}</script>
+<link rel="icon" href="../../img/todondone-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../style.css?v=b3776828">
+</head>
+<body style="--bg:#fff3e0;--ink:#23382b;--accent-light:#2c6a4c;--accent-dark:#7ecaa3">
+<main>
+<section class="hero"><header class="wrap top"><a class="logo" href="../">eunsuuu</a><nav aria-label="Apps"><a href="../todondone/">TodoNDone</a><a href="../poopoolog/">PooPooLog</a><a href="../timestack/">TimeBricks</a></nav><a class="lang" href="../../poopoolog/" hreflang="ko" lang="ko" aria-label="한국어로 보기">한국어</a><button type="button" class="mode" aria-label="Change brightness"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></header>
+<div class="wrap in"><div class="say"><img class="char" src="../../img/poopoolog-art.webp?v=c1a833bd" width="800" height="800" alt="PooPooLog illustration of a sprout growing from a toilet paper roll">
+<p class="name">PooPooLog</p>
+<h1>When was the last
+time I went?</h1>
+<p class="intro">Log a bathroom visit in 3 seconds. Get to know your body’s rhythm with a calendar and stats.</p>
+<div class="stores"><a data-os="ios" href="https://apps.apple.com/app/id6809760297">App Store</a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.tistory.es1015.poopoolog&amp;hl=en">Google Play</a></div><p class="notice">The app is in Korean for now.</p>
+</div><div class="screens one"><div class="phone"><img src="../../img/poopoolog-calendar.webp?v=b49a51bd" width="656" height="1460" alt="Calendar screen marked with colored dots"></div></div></div></section>
+<section class="story"><div class="wrap"><h2>Sound familiar?</h2><ul><li>I can’t remember when it started feeling off</li><li>It happens every day, so I forget right away</li><li>Writing down the details is a hassle</li></ul><p>Just 3 seconds each time
+reveals your body’s rhythm</p></div></section>
+<div class="steps"><section class="step"><div class="wrap"><div class="say"><h2 class="t">Pick the time and
+mood, and done</h2><p>Add a note only when you feel like it.</p></div><div class="screens one"><div class="phone"><img src="../../img/poopoolog-input.webp?v=25d9c455" width="656" height="1460" alt="Entry screen for choosing time, mood and notes"></div></div></div></section>
+<section class="step"><div class="wrap"><div class="say"><h2 class="t">Your bathroom diary,
+line by line</h2><p>Scroll through in order, and filter to just the records you want.</p></div><div class="screens one"><div class="phone"><img src="../../img/poopoolog-timeline.webp?v=03084b9a" width="656" height="1460" loading="lazy" alt="Timeline screen with records listed by date"></div></div></div></section>
+<section class="step"><div class="wrap"><div class="say"><h2 class="t">Find your
+golden hour</h2><p>See how often you go, how it felt and your usual times, so it’s easier to notice when something changes.</p></div><div class="screens one"><div class="phone"><img src="../../img/poopoolog-stats.webp?v=cf217328" width="656" height="1460" loading="lazy" alt="Statistics screen with mood breakdown and visits by hour"></div></div></div></section></div><section class="shots"><div class="wrap"><h2>Screenshots</h2><div class="move"><button type="button" aria-label="Previous screen" onclick="glide(this.closest('section').querySelector('.track'),-404)"></button><button type="button" aria-label="Next screen" onclick="glide(this.closest('section').querySelector('.track'),404)"></button></div></div><div class="track" tabindex="0" role="group" aria-label="PooPooLog screenshots"><button type="button" class="zoom" aria-label="Expanded calendar screen with times on each day, view larger"><img src="../../img/poopoolog-times.webp?v=7e73936e" width="656" height="1460" loading="lazy" alt="Expanded calendar screen with times on each day"></button><button type="button" class="zoom" aria-label="Calendar screen marked with colored dots, view larger"><img src="../../img/poopoolog-calendar.webp?v=b49a51bd" width="656" height="1460" loading="lazy" alt="Calendar screen marked with colored dots"></button><button type="button" class="zoom" aria-label="Entry screen for choosing time, mood and notes, view larger"><img src="../../img/poopoolog-input.webp?v=25d9c455" width="656" height="1460" loading="lazy" alt="Entry screen for choosing time, mood and notes"></button><button type="button" class="zoom" aria-label="Timeline screen with records listed by date, view larger"><img src="../../img/poopoolog-timeline.webp?v=03084b9a" width="656" height="1460" loading="lazy" alt="Timeline screen with records listed by date"></button><button type="button" class="zoom" aria-label="Statistics screen with mood breakdown and visits by hour, view larger"><img src="../../img/poopoolog-stats.webp?v=cf217328" width="656" height="1460" loading="lazy" alt="Statistics screen with mood breakdown and visits by hour"></button><button type="button" class="zoom" aria-label="Screen comparing visits by hour with bars, view larger"><img src="../../img/poopoolog-hours.webp?v=8a4afd03" width="656" height="1460" loading="lazy" alt="Screen comparing visits by hour with bars"></button><button type="button" class="zoom" aria-label="Calendar screen in dark mode, view larger"><img src="../../img/poopoolog-dark.webp?v=df1c3abd" width="656" height="1460" loading="lazy" alt="Calendar screen in dark mode"></button></div></section>
+
+<section class="end"><div class="wrap"><img class="char" src="../../img/poopoolog-art.webp?v=c1a833bd" width="800" height="800" alt="PooPooLog illustration of a sprout growing from a toilet paper roll"><h2 class="t">Start light,
+start today</h2><p>Your records stay on your device.</p><div class="stores"><a data-os="ios" href="https://apps.apple.com/app/id6809760297">App Store</a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.tistory.es1015.poopoolog&amp;hl=en">Google Play</a></div></div></section>
+<section class="ask"><div class="wrap"><h2>Send feedback on PooPooLog</h2><p>Tell me what’s not working or what you’d like to see.
+The form is in Korean.</p><div class="btns"><a href="https://forms.gle/gnwig1cxcVw69Jxu6" target="_blank" rel="noopener">Open the form</a></div><a class="small" href="privacy/">Privacy Policy</a></div></section>
+<section class="others"><div class="wrap"><h2>More apps by eunsuuu</h2><a class="other" href="../todondone/"><img src="../../img/todondone-icon.png" width="180" height="180" alt=""><span><b>TodoNDone</b>Your to-do list and done list in one app</span></a><a class="other" href="../timestack/"><img src="../../img/timestack-icon.png" width="180" height="180" alt=""><span><b>TimeBricks <em>Coming soon</em></b>Stack your study and work time in blocks</span></a></div></section>
+<section class="theme"><div class="wrap"><h2>Like dressing up your phone?</h2><p>I also make KakaoTalk themes.</p><div class="btns"><a href="https://www.instagram.com/eunsuuu.theme/" target="_blank" rel="noopener">See the themes</a></div></div></section>
+</main>
+<footer><div class="wrap"><p>Contact <a href="mailto:0062dmstn@naver.com">0062dmstn@naver.com</a></p><p>© eunsuuu</p></div></footer>
+<div class="bar" hidden><img src="../../img/poopoolog-icon.png" width="180" height="180" alt=""><b>PooPooLog</b><a data-os="ios" href="https://apps.apple.com/app/id6809760297">App Store</a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.tistory.es1015.poopoolog&amp;hl=en">Google Play</a></div>
+<script src="../../store.js?v=705f7003"></script>
+</body>
+</html>
