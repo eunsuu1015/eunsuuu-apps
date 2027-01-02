@@ -5,8 +5,10 @@ import { createHash } from 'node:crypto';
 const ver = f => `${f}?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8)}`;
 const { siteUrl, brand, homeTitle, homeText, contact, theme, apps } = JSON.parse(readFileSync('apps.json', 'utf8'));
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const vars = a => `style="--bg:${a.bg};--ink:${a.ink};--accent:${a.accent}"`;
+const vars = a => `style="--bg:${a.bg};--ink:${a.ink};--accent-light:${a.accent};--accent-dark:${a.accentDark}"`;
 
+const themeJs = readFileSync('theme.js', 'utf8').replace(/^\s*\/\/.*\n/gm, '').replace(/\n\s*/g, '\n').trim();
+const modeButton = '<button type="button" class="mode" aria-label="화면 밝기 바꾸기"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>';
 const page = ({ title, desc, path, image, root, body, theme }) => `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -25,6 +27,7 @@ const page = ({ title, desc, path, image, root, body, theme }) => `<!DOCTYPE htm
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${theme}">
+<script>${themeJs}</script>
 <link rel="icon" href="${root}img/todondone-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="${root}${ver('style.css')}">
@@ -32,7 +35,7 @@ const page = ({ title, desc, path, image, root, body, theme }) => `<!DOCTYPE htm
 ${body}
 </html>
 `;
-const header = root => `<header class="wrap top"><a class="logo" href="${root || './'}">${esc(brand)}</a><nav aria-label="앱">${apps.map(a => `<a href="${root}${a.id}/">${esc(a.name)}</a>`).join('')}</nav></header>`;
+const header = root => `<header class="wrap top"><a class="logo" href="${root || './'}">${esc(brand)}</a><nav aria-label="앱">${apps.map(a => `<a href="${root}${a.id}/">${esc(a.name)}</a>`).join('')}</nav>${modeButton}</header>`;
 // 개인정보처리방침: privacy/<앱>.md의 내용이 <앱>/privacy/ 페이지가 됩니다.
 const policy = a => existsSync(`privacy/${a.id}.md`) && readFileSync(`privacy/${a.id}.md`, 'utf8').trim().split(/\r?\n/);
 const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:|mailto:)([^)]+)\)/g, (_, t, p, u) => `<a href="${p}${u}"${p === 'mailto:' ? '' : ` ${out}`}>${t}</a>`);

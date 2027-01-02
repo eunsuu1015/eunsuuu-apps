@@ -19,6 +19,7 @@
       "bg": "#e6dffb",
       "ink": "#241a4d",
       "accent": "#5f49e0",
+      "accentDark": "#b0a3ff",
       "alt": "체크 표시를 안고 웃는 보라색 투두앤던 캐릭터",
       "ios": "https://apps.apple.com/kr/app/id6840853851",
       "android": "https://play.google.com/store/apps/details?id=com.tistory.es1015.todondone",
@@ -144,6 +145,7 @@
       "bg": "#fff3e0",
       "ink": "#23382b",
       "accent": "#2c6a4c",
+      "accentDark": "#7ecaa3",
       "alt": "휴지 위로 새싹이 자란 푸푸로그 그림",
       "ios": "https://apps.apple.com/kr/app/id6809760297",
       "android": "https://play.google.com/store/apps/details?id=com.tistory.es1015.poopoolog",
@@ -251,6 +253,7 @@
       "bg": "#f7e6df",
       "ink": "#1f1d1d",
       "accent": "#a04f35",
+      "accentDark": "#f0a88b",
       "alt": "색색의 블록 세 개를 쌓은 시간쌓기 그림",
       "heroImage": {
         "src": "home",
